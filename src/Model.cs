@@ -46,6 +46,8 @@ namespace TodoMemo
         public string Start { get; set; }
         /// null 이면 끝나는 날 없음.
         public string End { get; set; }
+        /// 끝나는 날까지 남은 날(D-20)을 목록에 보여준다. 나뉜 구간 모두 같은 값을 갖는다.
+        public bool CountDown { get; set; }
         public long Order { get; set; }
         /// 날짜마다 따로 남는 기록: 체크, 이 날만 삭제, 이 날만 수정.
         public Dictionary<string, Occ> Occ { get; set; }
@@ -147,6 +149,8 @@ namespace TodoMemo
         public Segment Seg;
         public string Date;
         public string Title, Memo, TagId, DoneAt, Due;
+        /// 남은 날을 보여주기로 한 반복이 끝나는 날.
+        public string Until;
         public bool Done, Star;
         public long Order;
         /// 순서 목록에서 쓰는 이름.
@@ -161,12 +165,14 @@ namespace TodoMemo
         public string Kind;
         public List<int> Days = new List<int>();
         public string Start, End;
+        public bool CountDown;
 
         public bool SameRule(Spec o)
         {
             return Kind == o.Kind && (Kind == null || Start == o.Start && End == o.End && (Kind != "weekly" || Days.OrderBy(x => x).SequenceEqual(o.Days.OrderBy(x => x))));
         }
-        public bool Same(Spec o) { return Title == o.Title && (Memo ?? "") == (o.Memo ?? "") && TagId == o.TagId && Due == o.Due && SameRule(o); }
+        public bool Same(Spec o) { return CountDown == o.CountDown && SameButCount(o); }
+        public bool SameButCount(Spec o) { return Title == o.Title && (Memo ?? "") == (o.Memo ?? "") && TagId == o.TagId && Due == o.Due && SameRule(o); }
     }
 
     public class Repo
@@ -190,13 +196,14 @@ namespace TodoMemo
             return new Entry { Item = i, Date = i.Date, Title = i.Title, Memo = i.Memo, TagId = i.TagId, Done = i.Done, DoneAt = i.DoneAt, Star = i.Star, Due = i.Due, Order = i.Order, Key = i.Id };
         }
 
-        static Entry Wrap(Segment s, string date)
+        Entry Wrap(Segment s, string date)
         {
             var o = s.At(date) ?? new Occ();
             return new Entry
             {
                 Seg = s, Date = date, Key = s.Group, Order = s.Order, Done = o.Done, DoneAt = o.DoneAt, Star = o.Star,
-                Title = o.Own ? o.Title : s.Title, Memo = o.Own ? o.Memo : s.Memo, TagId = o.Own ? o.TagId : s.TagId
+                Title = o.Own ? o.Title : s.Title, Memo = o.Own ? o.Memo : s.Memo, TagId = o.Own ? o.TagId : s.TagId,
+                Until = s.CountDown ? GroupOf(s.Group).Select(g => g.End).LastOrDefault() : null
             };
         }
 
@@ -318,13 +325,20 @@ namespace TodoMemo
             var s = new Spec { Title = e.Title, Memo = e.Memo, TagId = e.TagId, Due = e.Due };
             if (e.Seg == null) return s;
             var g = GroupOf(e.Seg.Group);
-            s.Kind = e.Seg.Kind; s.Days = e.Seg.Days.ToList(); s.Start = g[0].Start; s.End = g[g.Count - 1].End;
+            s.Kind = e.Seg.Kind; s.Days = e.Seg.Days.ToList(); s.Start = g[0].Start; s.End = g[g.Count - 1].End; s.CountDown = e.Seg.CountDown;
             return s;
         }
 
         static Segment Make(Spec s, string group, string start, long order)
         {
-            return new Segment { Id = NewId(), Group = group, Title = s.Title, Memo = s.Memo, TagId = s.TagId, Kind = s.Kind, Days = s.Kind == "weekly" ? s.Days.ToList() : new List<int>(), Start = start, End = s.End, Order = order };
+            return new Segment { Id = NewId(), Group = group, Title = s.Title, Memo = s.Memo, TagId = s.TagId, Kind = s.Kind, Days = s.Kind == "weekly" ? s.Days.ToList() : new List<int>(), Start = start, End = s.End, CountDown = s.CountDown, Order = order };
+        }
+
+        /// 남은 날 표시는 보여주는 방식일 뿐이라 날짜를 가리지 않고 반복 전체에 적용한다.
+        public void SetCountDown(string group, bool on)
+        {
+            foreach (var s in GroupOf(group)) s.CountDown = on;
+            Commit();
         }
 
         public void SaveItem(TodoItem i, Spec s)
@@ -372,7 +386,11 @@ namespace TodoMemo
                 i.Title = s.Title; i.Memo = s.Memo; i.TagId = s.TagId; i.Due = s.Due;
                 e.Seg.Occ[e.Date] = new Occ { Gone = true };
             }
-            else { o.Own = true; o.Title = s.Title; o.Memo = s.Memo; o.TagId = s.TagId; }
+            else
+            {
+                o.Own = true; o.Title = s.Title; o.Memo = s.Memo; o.TagId = s.TagId;
+                foreach (var g in GroupOf(e.Seg.Group)) g.CountDown = s.CountDown;
+            }
             Commit();
         }
 
@@ -421,6 +439,7 @@ namespace TodoMemo
                 return;
             }
 
+            foreach (var g in GroupOf(group)) g.CountDown = s.CountDown;
             string start = hasPast && !Before(day, s.Start) ? day : s.Start;
             if (hasPast && s.Start != old.Start) TrimStart(group, s.Start);
             if (hasPast && s.End != null && Before(s.End, day))

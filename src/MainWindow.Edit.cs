@@ -146,7 +146,12 @@ namespace TodoMemo
                 word("부터");
                 range.Children.Add(TextButton(spec.End == null ? "종료일 없음" : Dates.Short(Dates.Parse(spec.End)), "Chip", "End", () =>
                     OpenCalendar(spec.End == null ? (DateTime?)null : Dates.Parse(spec.End), "끝나는 날", d => { spec.End = Dates.Key(d); drawRepeat(); }, "종료일 없음", () => { spec.End = null; drawRepeat(); })));
-                if (spec.End != null) word("까지");
+                if (spec.End == null) return;
+                word("까지");
+                var count = TextButton("D-day 표시", "Chip", "CountDown", () => { spec.CountDown = !spec.CountDown; drawRepeat(); });
+                count.ToolTip = "끝나는 날까지 남은 날을 목록에 보여줘요";
+                count.Tag = spec.CountDown ? "on" : null;
+                range.Children.Add(count);
             };
             drawRepeat();
 
@@ -161,6 +166,7 @@ namespace TodoMemo
                 spec.Title = name.Text.Replace("\r", " ").Replace("\n", " ").Trim();
                 spec.Memo = memo.Text.Trim() == "" ? null : memo.Text.TrimEnd();
                 if (spec.Kind != null) spec.Due = null;
+                if (spec.Kind == null || spec.End == null) spec.CountDown = false;
             };
             Action saveAll = () =>
             {
@@ -171,6 +177,7 @@ namespace TodoMemo
                 if (wrong != null) { error.Text = wrong; error.Visibility = Visibility.Visible; return; }
                 if (spec.Same(old)) { CloseCard(layer); return; }
                 if (e.Seg == null) { CloseCard(layer); repo.SaveItem(e.Item, spec); Refresh(); TellNext(spec, spec.Start); return; }
+                if (spec.SameButCount(old)) { CloseCard(layer); repo.SetCountDown(e.Seg.Group, spec.CountDown); Refresh(); return; }
 
                 bool onlyLater = spec.Kind != null && !spec.SameRule(old);
                 Ask("반복 할 일이에요. 어디까지 바꿀까요?", onlyLater ? "반복 규칙은 이 날만 바꿀 수 없어서 이후 모두에 적용돼요." : "지난 완료 기록은 그대로 남아요.",

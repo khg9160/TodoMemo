@@ -195,10 +195,13 @@ namespace TodoMemo
         /// 마감까지 남은 날. 하루 전부터는 어떤 바탕색에서도 눈에 띄는 빨간 이름표가 된다.
         FrameworkElement DueBadge(Entry e)
         {
-            if (e.Due == null || e.Done || e.Seg != null) return null;
-            bool soon = Dates.DaysLeft(e.Due) <= 1;
+            if (e.Done) return null;
+            Func<string, string, FrameworkElement> plain = (d, hint) => Id(new InkText { Text = Dates.DDay(d), Size = 12, Fill = Theme.Muted, Margin = new Thickness(8, 2, 0, 2), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, ToolTip = hint }, "Due");
+            // 반복이 끝나는 날은 서두를 마감이 아니므로 가까워져도 빨갛게 하지 않는다.
+            if (e.Until != null) return Dates.DaysLeft(e.Until) < 0 ? null : plain(e.Until, Dates.Long(Dates.Parse(e.Until)) + "까지 반복");
+            if (e.Due == null || e.Seg != null) return null;
             var tip = "마감일 " + Dates.Long(Dates.Parse(e.Due));
-            if (!soon) return Id(new InkText { Text = Dates.DDay(e.Due), Size = 12, Fill = Theme.Muted, Margin = new Thickness(8, 2, 0, 2), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, ToolTip = tip }, "Due");
+            if (Dates.DaysLeft(e.Due) > 1) return plain(e.Due, tip);
             return new Border
             {
                 Background = Theme.Danger, CornerRadius = new CornerRadius(5), Padding = new Thickness(5, 1, 5, 1), Margin = new Thickness(8, 1, 0, 1), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, ToolTip = tip,

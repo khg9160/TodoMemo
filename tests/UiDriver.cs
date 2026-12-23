@@ -178,6 +178,7 @@ static class UiDriver
         mine = LastInput();
     }
 
+    static Process app;   // 먼저 꺼져도 종료 코드를 확인할 수 있게 들고 있는다
     static void Run(string cmd, string arg)
     {
         if (bg && RunBg(cmd, arg)) return;
@@ -188,12 +189,12 @@ static class UiDriver
             case "exe": exe = arg; break;
             case "env": Environment.SetEnvironmentVariable(a[0], a.Length > 1 ? arg.Substring(a[0].Length + 1) : null); break;
             case "start":
-                pid = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false }).Id;
+                app = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false }); pid = app.Id;
                 for (int i = 0; i < 100 && !(FindWindow() && IsWindowVisible(hwnd)); i++) Thread.Sleep(100);
                 Thread.Sleep(500); Console.WriteLine("started " + pid); if (!bg) Run("front", ""); break;
             case "attach": pid = int.Parse(arg); FindWindow(); break;
             case "again": Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false }).WaitForExit(5000); Thread.Sleep(700); break;
-            case "quit": Process.Start(new ProcessStartInfo(exe, "--quit") { UseShellExecute = false }).WaitForExit(5000); Check("app exited", Process.GetProcessById(pid).WaitForExit(5000)); break;
+            case "quit": Process.Start(new ProcessStartInfo(exe, "--quit") { UseShellExecute = false }).WaitForExit(5000); { var p = app ?? Process.GetProcessById(pid); bool gone = p.WaitForExit(5000); Check("app exited", gone && (app == null || app.ExitCode == 0), gone && app != null ? "exit code " + app.ExitCode : ""); } break;
             case "kill": Process.GetProcessById(pid).Kill(); Thread.Sleep(300); break;
             case "front": SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x13); SetWindowPos(hwnd, new IntPtr(-2), 0, 0, 0, 0, 0x13); r = R(); Click(r.L + 60, r.T + 14, 1, false); break;
             case "click": { var p = Mid(arg); Click(p.X, p.Y, 1, false); break; }

@@ -132,6 +132,16 @@ static class ModelTests
         r = New(); it = r.Add("x", "2026-12-23"); r.SetStar(r.ForDate("2026-12-23")[0], true); it.Due = "2026-12-30"; r.SetDone(r.ForDate("2026-12-23")[0], true); Is("done keeps star and due", it.Star + it.Due, "True2026-12-30");
         Is("d-day text", string.Join(" ", new[] { 7, 1, 0, -1 }.Select(n => Dates.DDay(Dates.Key(Clock.Today.AddDays(n))))), "D-7 D-1 D-Day D+1");
 
+        // 반복이 끝나는 날까지 남은 날
+        Func<string, string> until = d => string.Join(",", r.ForDate(d).Select(e => e.Until ?? "-"));
+        r = Rep(Rule("daily", "2026-12-21", "2027-01-12")); Is("countdown off by default", until("2026-12-23"), "-");
+        r.SetCountDown(r.D.Repeats[0].Group, true); Is("countdown on every day", until("2026-12-21") + until("2026-12-23") + until("2027-01-12"), "2027-01-122027-01-122027-01-12");
+        s = r.SpecOf(On(r, "2026-12-23")); Is("spec keeps countdown", s.CountDown, true); s.Title = "N"; r.SaveFuture(On(r, "2026-12-23"), s);
+        Is("countdown uses end of whole series", until("2026-12-21") + until("2026-12-23"), "2027-01-122027-01-12");
+        s = r.SpecOf(On(r, "2026-12-25")); s.End = "2026-12-30"; r.SaveFuture(On(r, "2026-12-25"), s); Is("countdown follows new end", until("2026-12-21") + until("2026-12-26"), "2026-12-302026-12-30");
+        s = r.SpecOf(On(r, "2026-12-25")); s.Memo = "m"; s.CountDown = false; r.SaveOne(On(r, "2026-12-25"), s); Is("one-day edit turns it off everywhere", until("2026-12-21") + until("2026-12-26"), "--");
+        s = r.SpecOf(On(r, "2026-12-26")); s.Kind = null; s.CountDown = false; r.SetCountDown(r.D.Repeats[0].Group, true); r.SaveOne(On(r, "2026-12-26"), s); Is("detached day has none", until("2026-12-26") + until("2026-12-27"), "-2026-12-30");
+
         Files();
         Console.WriteLine((fails == 0 ? "ALL OK" : fails + " FAILED") + " (" + passes + " pass)");
         return fails;

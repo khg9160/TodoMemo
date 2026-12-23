@@ -1,0 +1,45 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+hasnt D-20
+menu 영어 단어 30개 외우기 > 수정
+click #CountDown
+wait 200
+snap out/n1.png > 2
+click #EditSave
+hasnt #ChoiceOne
+has D-23
+snap out/n2.png > 2
+click #Next
+has D-23
+click #Prev
+click #Check
+wait 700
+hasnt D-23
+click #Check@3
+wait 700
+has D-23
+menu 영어 단어 30개 외우기 > 수정
+click #End
+click #CalExtra
+hasnt #CountDown
+key Escape
+click #ChoiceDiscard
+menu 영어 단어 30개 외우기 > 수정
+click #CountDown
+click #EditSave
+hasnt D-23
+say 한 번짜리를 끝나는 날 있는 반복으로
+menu 장보기 목록 적기 > 수정
+click #Kind-daily
+hasnt #CountDown
+click #End
+click #D2026-12-24-dot
+click #CountDown
+click #EditSave
+has D-1
+snap out/n3.png > 2
+click #Next
+click #Next
+hasnt 장보기 목록 적기
+quit

@@ -17,12 +17,12 @@ using Microsoft.Win32;
 [assembly: TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 [assembly: AssemblyTitle("할 일 메모 설치")]
 [assembly: AssemblyProduct("할 일 메모")]
-[assembly: AssemblyVersion("1.0.3.0")]
-[assembly: AssemblyFileVersion("1.0.3.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 static class Setup
 {
-    const string AppName = "할 일 메모", Version = "1.0.3", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\TodoMemo";
+    const string AppName = "할 일 메모", Version = "1.1.0", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\TodoMemo";
     static string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "TodoMemo");
     static string Exe { get { return Path.Combine(dir, "TodoMemo.exe"); } }
     static string Remover { get { return Path.Combine(dir, "Uninstall.exe"); } }
