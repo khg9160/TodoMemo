@@ -1,0 +1,41 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 한 번 클릭: 바로 체크되고, 저장과 이동은 나중에
+click 선물 택배 보내기@0
+checked 선물 택배 보내기@0 > On
+item c Done false
+order 선물 | 노션 | 방청소
+wait 600
+item c Done true
+order 노션 | 선물 | 방청소
+say 더블클릭: 중요 표시만
+dbl 신입생 세미나 준비@0
+checked 신입생 세미나 준비@0 > Off
+item b Star true
+wait 600
+item b Done false
+order 계절수업 | 신입생 | 노션
+say 완료된 할 일 더블클릭: 완료 유지
+dbl 방청소하기@0
+wait 600
+item e Done true
+item e Star true
+checked 방청소하기@0 > On
+shot out/star.png
+say 서로 다른 박스를 빠르게 연속 클릭
+burstat 30 123 30 164 30 242
+wait 700
+item b Done true
+item d Done true
+item d Star false
+order 계절수업 | 신입생 | 선물
+checked 계절수업 듣고 녹음하기@0 > On
+say 글자 클릭과 더블클릭은 아무 동작 없음
+click 신입생 세미나 준비@1
+dbl 신입생 세미나 준비@1
+wait 600
+hasnt #EditTitle
+item b Done true
+item b Star true
+quit

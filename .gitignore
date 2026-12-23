@@ -1,0 +1,30 @@
+# 빌드 결과물
+build/
+*.exe
+*.pdb
+
+# 앱 데이터와 백업
+data.json
+data.json.prev
+data.broken-*.json
+settings.json
+settings.json.prev
+backups/
+error.log
+# 테스트용 예시 데이터는 올린다
+!tests/ui/*.data/*.json
+!manual/capture/*.data/*.json
+
+# 임시 파일과 개인 설정
+*.tmp
+*.log
+*.rsp
+.vs/
+.vscode/
+.claude/
+.env*
+Thumbs.db
+desktop.ini
+manual/out/
+manual/shots/
+__pycache__/

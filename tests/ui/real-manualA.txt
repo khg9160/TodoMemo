@@ -1,0 +1,44 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 480
+say 3쪽
+click #Input
+type 영화 예매하기
+key Enter
+has 영화 예매하기
+click #Check@4
+wait 900
+checked #Check@4 > On
+click #Check@4
+wait 900
+checked #Check@4 > Off
+click #Next
+has 12월 24일 목요일
+click #Prev
+say 5쪽
+dragto 장보기 목록 적기@1 > 도서관 책 반납@1 > -12
+order 영어 | 장보기 | 도서관 | 동아리
+say 6쪽
+click #Title
+click #D2026-12-28-dot
+has 12월 28일 월요일
+click #Title
+click #CalExtra
+has 12월 23일 수요일
+say 7쪽
+hover 도서관 책 반납@1
+click #EditBtn
+click #Tag-연구실
+click #DueDate
+click #D2026-12-30-dot
+click #EditMemo
+type 두 권
+click #EditSave
+has D-7
+has 연구실
+has 두 권
+right 동아리 회의실 예약@1
+click 수정
+has #EditTitle
+key Escape
+quit

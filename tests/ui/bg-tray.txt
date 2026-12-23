@@ -1,0 +1,21 @@
+start
+trayis top False auto False first 숨기기
+topmost false
+tray 항상 위에 표시
+topmost true
+tray 윈도우 시작 시 자동 실행
+trayis top True auto True first 숨기기
+tray 윈도우 시작 시 자동 실행
+trayis top True auto False first 숨기기
+tray 숨기기
+visible false
+trayis top True auto False first 열기
+tray 열기
+visible true
+wait 500
+quit
+start
+topmost true
+tray 항상 위에 표시
+topmost false
+quit

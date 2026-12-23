@@ -1,0 +1,52 @@
+start
+place 700 200 320 510
+click #Input
+type 계절수업 듣고 녹음하기
+key Enter
+type 신입생 세미나 준비
+key Enter
+say 이미 흰색으로 저장된 설정이 새 흰색으로 이어지는지
+pixel 40 12 #F8F8F8
+pixel 200 90 #F8F8F8
+pixel 160 300 #F8F8F8
+pixel 160 440 #F8F8F8
+pixel 40 500 #F8F8F8
+shot out/white.png
+click #Gear
+count 흰색 > 1
+count 노랑 > 1
+count 초록 > 1
+count 파랑 > 1
+count 분홍 > 1
+count 회색 > 1
+has 0%
+wait 200
+shot out/white-settings.png
+click #Color-yellow
+wait 400
+pixel 40 12 #FFE9A3
+click #Color-white
+wait 400
+pixel 40 12 #F8F8F8
+key Escape
+click #Title
+wait 200
+shot out/white-cal.png
+key Escape
+click #Gear
+click #Color-green
+slide #Slider > 60
+has 60%
+key Escape
+hasnt 바탕색
+wait 500
+quit
+start
+click #Gear
+has 60%
+wait 200
+shot out/green60.png
+slide #Slider > 0
+wait 200
+pixel 40 12 #C8EDC0
+quit

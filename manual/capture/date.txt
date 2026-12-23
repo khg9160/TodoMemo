@@ -1,0 +1,13 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 450
+click #Title
+snap out/cal.png > 12
+click #D2026-12-28-dot
+has 12월 28일 월요일
+has 종강 모임 장소 찾기
+snap out/day28.png > 12
+click #Title
+click #CalExtra
+has 12월 23일 수요일
+quit

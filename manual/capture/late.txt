@@ -1,0 +1,21 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 440
+has 지난 할 일 2개
+snap out/late.png > 12
+click #Bring
+has 2개를 오늘로 가져왔어요
+snap out/late-after.png > 12
+wait 7400
+click #Tab2
+snap out/done.png > 12
+order 어제 | 보고서 제출하기 | 치과 예약
+click #Check@1
+wait 750
+hasnt 치과 예약
+snap out/done-after.png > 12
+click #Tab0
+click #Prev
+has 치과 예약
+snap out/done-back.png > 12
+quit

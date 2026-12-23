@@ -1,0 +1,67 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+menuis 선물 택배 보내기 > 완료 | 중요 표시 | 수정 | 날짜 바꾸기 | 언젠가로 보내기 | 삭제
+menuis 방청소하기 > 완료 해제 | 중요 표시 | 수정 | 삭제
+menuis 계절수업 듣고 녹음하기 > 완료 | 중요 표시 | 수정 | 삭제
+say 반복 할 일의 중요 표시는 그 날짜에만
+dbl #Check@0
+menuis 계절수업 듣고 녹음하기 > 완료 | 중요 표시 해제 | 수정 | 삭제
+click #Next
+menuis 계절수업 듣고 녹음하기 > 완료 | 중요 표시 | 수정 | 삭제
+click #Prev
+say 마감일
+menu 선물 택배 보내기 > 수정
+click #DueDate
+click #D2026-12-30-dot
+has 12월 30일 (D-7)
+click #EditSave
+has D-7
+click #Next
+click #Prev
+menu 노션 활용 특강 > 수정
+click #DueDate
+click #D2026-12-24-dot
+click #EditSave
+has D-1
+menu 노션 활용 특강 > 언젠가로 보내기
+click #Next
+hasnt D-1
+click #Tab1
+has D-1
+menu 노션 활용 특강 > 완료
+click #Tab2
+has 노션 활용 특강
+hasnt D-1
+menu 노션 활용 특강 > 완료 해제
+say 마감일 없애기, 반복에는 없음
+click #Tab0
+click #Prev
+menu 선물 택배 보내기 > 수정
+click #DueDate
+click #CalExtra
+click #EditSave
+hasnt D-7
+menu 선물 택배 보내기 > 수정
+click #DueDate
+click #D2026-12-25-dot
+click #Kind-daily
+click #EditSave
+hasnt D-2
+menu 계절수업 듣고 녹음하기 > 수정
+hasnt #EditError2
+quit
+item d Due 2026-12-24
+say 자정에 갱신
+env TODOMEMO_NOW 2026-12-23T23:59:57
+start
+click #Tab1
+has D-1
+wait 17000
+has D-Day
+quit
+env TODOMEMO_NOW 2026-12-25T10:00:00
+start
+click #Tab1
+has D+1
+quit

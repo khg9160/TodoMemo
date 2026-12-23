@@ -1,0 +1,26 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+wait 200
+shot out/demo1.png
+click #Title
+wait 200
+shot out/demo2.png
+key Escape
+menu 계절수업 듣고 녹음하기 > 수정
+wait 200
+shot out/demo3.png
+key Escape
+click #Tab1
+wait 200
+shot out/demo4.png
+click #Tab2
+wait 200
+shot out/demo5.png
+click #Tab0
+menu 신입생 세미나 준비 > 수정
+click #TagManage
+click #TagColor-연구실
+wait 200
+shot out/demo-tags.png
+quit

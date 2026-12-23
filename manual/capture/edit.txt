@@ -1,0 +1,17 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 480
+hoverrow 발표 자료 만들기
+snap out/hover.png > 12
+snapmenu 발표 자료 만들기 > out/menu-day.png > 12
+menu 발표 자료 만들기 > 수정
+click #Tag-연구실
+click #DueDate
+click #D2026-12-30-dot
+click #EditMemo
+type 표지와 목차 정리\n그림 3장 넣기
+snap out/edit.png > 12
+click #EditSave
+has D-7
+snap out/edit-after.png > 12
+quit

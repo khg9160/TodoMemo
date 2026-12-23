@@ -1,0 +1,9 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 330
+dragshow 3 > 1
+snap out/drag-mid.png > 12
+dragdrop
+order 영어 | 장보기 | 도서관 | 동아리
+snap out/drag-after.png > 12
+quit

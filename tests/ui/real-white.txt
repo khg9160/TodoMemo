@@ -1,0 +1,12 @@
+start
+place 700 200 320 510
+backdrop #000000
+pixel 160 300 #F8F8F8
+pixel 40 12 #F8F8F8
+backdrop #FF0000
+pixel 160 300 #F8F8F8
+pixel 40 12 #F8F8F8
+pixel 40 500 #F8F8F8
+backdrop #7FA6CC
+shot out/white-real.png
+quit

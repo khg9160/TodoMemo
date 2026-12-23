@@ -1,0 +1,110 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 평일 반복 (12/22~1/9)이 맞는 날짜에만
+has 계절수업 듣고 녹음하기
+click #Next
+click #Next
+has 12월 25일 금요일
+has 계절수업 듣고 녹음하기
+click #Next
+has 12월 26일 토요일
+hasnt 계절수업 듣고 녹음하기
+click #Next
+hasnt 계절수업 듣고 녹음하기
+click #Next
+has 계절수업 듣고 녹음하기
+click #Title
+has #D2026-12-28-dot
+hasnt #D2026-12-26-dot
+click #CalNext
+has #D2027-01-08-dot
+hasnt #D2027-01-11-dot
+key Escape
+say 하루만 체크
+click #Prev
+click #Prev
+click #Prev
+click #Check
+wait 650
+click #Tab2
+order 오늘 | 계절수업 | 방청소 | 어제 | 성적 | 계절수업
+click #Tab0
+click #Title
+hasnt #D2026-12-25-dot
+has #D2026-12-24-dot
+key Escape
+click #Check
+wait 650
+click #Title
+has #D2026-12-25-dot
+key Escape
+say 하루만 삭제와 되돌리기
+click #Delete
+click #ChoiceOne
+hasnt 계절수업 듣고 녹음하기
+click #Undo
+has 계절수업 듣고 녹음하기
+click #Delete
+click #ChoiceOne
+click #Prev
+has 계절수업 듣고 녹음하기
+click #Next
+hasnt 계절수업 듣고 녹음하기
+click #Next
+click #Next
+click #Next
+has 12월 28일 월요일
+has 계절수업 듣고 녹음하기
+say 이 날만 수정
+menu 계절수업 듣고 녹음하기 > 수정
+click #EditTitle
+clear
+type 오늘만 휴강
+click #EditSave
+click #ChoiceOne
+has 오늘만 휴강
+click #Next
+has 계절수업 듣고 녹음하기
+say 이후 모두 수정, 규칙 변경
+menu 계절수업 듣고 녹음하기 > 수정
+click #Kind-weekly
+click #Day2
+click #Day4
+click #EditTitle
+clear
+type 특강
+click #EditSave
+has 반복 규칙은 이 날만 바꿀 수 없어서 이후 모두에 적용돼요.
+click #ChoiceFuture
+hasnt 특강
+has 12월 31일 목요일부터 반복돼요
+click #Next
+click #Next
+has 특강
+click #Prev
+click #Prev
+click #Prev
+has 오늘만 휴강
+say 새 반복 만들기, 종료일 검사
+click #Input
+type 운동
+key Enter
+menu 운동 > 수정
+click #Kind-daily
+click #End
+click #D2026-12-01
+click #EditSave
+has 끝나는 날이 시작하는 날보다 빨라요.
+click #End
+click #CalExtra
+click #EditSave
+click #Next
+has 운동
+say 이후 모두 삭제
+click #Delete@0
+click #ChoiceFuture
+hasnt 운동
+click #Prev
+has 운동
+quit

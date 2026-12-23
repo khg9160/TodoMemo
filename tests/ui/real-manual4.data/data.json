@@ -1,0 +1,5 @@
+{"Version":1,"NextOrder":20,"Items":[
+{"Id":"c","Title":"도서관 책 반납","TagId":"personal","Date":"2026-12-23","Order":2},
+{"Id":"d","Title":"동아리 회의실 예약","TagId":"club","Date":"2026-12-23","Order":3},
+{"Id":"e","Title":"장보기 목록 적기","Date":"2026-12-23","Order":4}],
+"Repeats":[{"Id":"s","Group":"a","Title":"영어 단어 30개 외우기","TagId":"class","Kind":"weekday","Start":"2026-12-21","End":"2027-01-15","Order":1,"Occ":{}}],"DayOrder":{}}

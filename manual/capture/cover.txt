@@ -1,0 +1,7 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 450
+click #Check@4
+wait 700
+snap out/cover.png > 12
+quit

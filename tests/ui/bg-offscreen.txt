@@ -1,0 +1,4 @@
+start
+rect 화면 밖에서 돌아온 위치
+onscreen
+quit

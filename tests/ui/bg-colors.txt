@@ -1,0 +1,38 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 400
+click #Gear
+click #Color-white
+key Escape
+wait 250
+shot out/c-white.png
+click #Gear
+click #Color-yellow
+key Escape
+wait 250
+shot out/c-yellow.png
+click #Gear
+click #Color-green
+key Escape
+wait 250
+shot out/c-green.png
+click #Gear
+click #Color-blue
+key Escape
+wait 250
+shot out/c-blue.png
+click #Gear
+click #Color-pink
+key Escape
+wait 250
+shot out/c-pink.png
+click #Gear
+click #Color-gray
+key Escape
+wait 250
+shot out/c-gray.png
+place 700 200 240 400
+wait 200
+shot out/c-narrow.png
+has D+1
+quit

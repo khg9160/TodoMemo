@@ -1,0 +1,51 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 480
+say 10쪽
+click #Bring
+has 2개를 오늘로 가져왔어요
+has 택배 보내기
+click #Tab2
+click #Check@1
+wait 900
+hasnt 치과 예약
+click #Tab0
+click #Prev
+has 치과 예약
+click #Next
+say 9쪽
+click #Tab1
+right 사진 정리하기@1
+click 오늘 할 일로 보내기
+hasnt 사진 정리하기
+click #Tab0
+has 사진 정리하기
+say 8쪽
+right 장보기 목록 적기@1
+click 수정
+click #Kind-daily
+click #EditSave
+click 장보기 목록 적기@0
+wait 900
+click #Next
+has 장보기 목록 적기
+checked 장보기 목록 적기@0 > Off
+click #Prev
+say 11쪽
+click #Gear
+click #Color-green
+drag 37 379 160 379
+dump 투명도
+clickat 100 80
+hasnt 바탕색
+drag 250 30 290 60
+rectis 740 230 320 480
+drag 316 476 356 506
+rectis 740 230 360 510
+say 12쪽
+key Menu+F4
+visible false
+again
+visible true
+has 사진 정리하기
+quit

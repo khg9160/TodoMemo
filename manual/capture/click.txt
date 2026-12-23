@@ -1,0 +1,17 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 330
+snap out/click-before.png > 12
+click #Check@1
+snap out/click-one-press.png > 12
+wait 750
+order 영어 | 동아리 | 장보기 | 도서관
+snap out/click-one-after.png > 12
+click #Check@3
+wait 750
+order 영어 | 도서관 | 동아리 | 장보기
+dbl #Check@1
+wait 700
+order 영어 | 도서관 | 동아리 | 장보기
+snap out/click-two-after.png > 12
+quit

@@ -1,0 +1,30 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+place 700 200 240 240
+click #Title
+inside #Calendar
+inside #CalTitle
+wait 200
+shot out/small-cal.png
+key Escape
+menu 신입생 세미나 준비 > 수정
+inside #Edit
+inside #EditSave
+wait 200
+shot out/small-edit.png
+click #TagManage
+inside #Tags
+key Escape
+key Escape
+click #Gear
+inside #Settings
+wait 200
+shot out/small-settings.png
+key Escape
+wait 200
+shot out/small-list.png
+place 700 200 640 700
+wait 200
+shot out/wide.png
+quit

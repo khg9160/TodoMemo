@@ -1,0 +1,26 @@
+start
+place 640 180 400 560
+click #Input
+type 남아야 할 일
+key Enter
+click #Gear
+click #Color-pink
+slide #Slider > 25
+key Escape
+wait 600
+say 강제 종료 뒤
+kill
+start
+rectis 640 180 400 560
+has 남아야 할 일
+click #Gear
+has 25%
+key Escape
+place 500 150 333 444
+wait 500
+say 정상 종료 뒤
+quit
+start
+rectis 500 150 333 444
+has 남아야 할 일
+quit

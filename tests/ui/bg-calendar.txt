@@ -1,0 +1,25 @@
+start
+place 700 200 320 510
+click #Input
+type 달력 점 확인
+key Enter
+say 달력
+click #Title
+has 2026년 12월
+has #D2026-12-23-dot
+shot out/cal.png
+click #CalNext
+has 2027년 1월
+click #D2027-01-05
+has 1월 5일 화요일
+has 2027년
+click #Title
+click #CalExtra
+has 12월 23일 수요일
+click #Title
+key Escape
+hasnt #CalTitle
+click #Title
+key Escape
+hasnt #CalTitle
+quit

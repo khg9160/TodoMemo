@@ -1,0 +1,14 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 330
+click #Tab1
+snap out/someday.png > 12
+snapmenu 사진 정리하기 > out/menu-someday.png > 12
+menu 사진 정리하기 > 오늘 할 일로 보내기
+has 오늘 할 일로 옮겼어요
+hasnt 사진 정리하기
+place 700 200 320 410
+click #Tab0
+has 사진 정리하기
+snap out/someday-after.png > 12
+quit

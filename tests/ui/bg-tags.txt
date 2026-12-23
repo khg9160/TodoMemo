@@ -1,0 +1,76 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 태그 모아 보기
+click 개인@0
+hasnt 신입생 세미나 준비
+has 선물 택배 보내기
+has 방청소하기
+click #Input
+type 필터 중 추가
+key Enter
+has 필터 중 추가
+click #Tab1
+has 오픽 자습방법 알아보기
+hasnt 방학 세미나 주제 정하기
+click #FilterOff
+has 방학 세미나 주제 정하기
+click #Tab0
+click 개인@0
+click 개인@0
+has 신입생 세미나 준비
+say 태그 지정과 메모, 제목 수정
+menu 노션 활용 특강 > 수정
+click #Tag-동아리
+click #EditTitle
+clear
+type 노션 특강
+click #EditMemo
+type 첫 줄\n둘째 줄\n셋째 줄\n넷째 줄
+click #EditSave
+has 노션 특강
+hasnt 노션 활용 특강
+has 동아리
+menu 노션 특강 > 수정
+text #EditMemo > 첫 줄  둘째 줄  셋째 줄  넷째 줄
+click #EditTitle
+clear
+click #EditSave
+has 제목을 적어 주세요.
+type 고친 제목
+key Escape
+has 바꾼 내용을 저장할까요?
+click #ChoiceDiscard
+hasnt #EditTitle
+has 노션 특강
+say 태그 관리
+menu 노션 특강 > 수정
+click #TagManage
+click #TagNew
+type 알바
+click #TagAdd
+has #TagName-알바
+click #TagName-동아리
+clear
+type 학회
+has #TagName-동아리
+click #TagColor-알바
+click #Pick6
+click #TagDelete-연구실
+click #ChoiceTagDelete
+key Escape
+has #Tag-알바
+has #Tag-학회
+hasnt #Tag-연구실
+key Escape
+has 신입생 세미나 준비
+hasnt 연구실
+has 학회
+wait 200
+shot out/tags-after.png
+quit
+start
+has 학회
+hasnt 연구실
+has 신입생 세미나 준비
+quit

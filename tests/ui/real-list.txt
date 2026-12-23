@@ -1,0 +1,26 @@
+start
+place 700 200 320 510
+click #Input
+type 가
+key Enter
+type 나
+key Enter
+type 다
+key Enter
+tap #Input
+dragto 다@1 > 가@1 > -12
+order 다 | 가 | 나
+hover 가@1
+click #Delete
+hasnt 가
+click #Undo
+order 다 | 가 | 나
+right 나@1
+shot out/menu.png
+click 언젠가로 보내기
+hasnt 나
+click #Title
+has 2026년 12월
+clickat 160 480
+hasnt #CalTitle
+quit

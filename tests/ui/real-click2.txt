@@ -1,0 +1,49 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 눌리는 영역 32px: 모서리는 되고, 줄 사이는 안 됨
+clickat 12 109
+checked 계절수업 듣고 녹음하기@0 > On
+wait 650
+click 계절수업 듣고 녹음하기@0
+wait 650
+clickat 40 137
+checked 계절수업 듣고 녹음하기@0 > On
+wait 650
+click 계절수업 듣고 녹음하기@0
+wait 650
+clickat 30 143
+wait 650
+checked 계절수업 듣고 녹음하기@0 > Off
+checked 신입생 세미나 준비@0 > Off
+say 글자를 끌어 순서 변경
+dragto 노션 활용 특강@1 > 신입생 세미나 준비@1 > -20
+order 계절수업 | 노션 | 신입생 | 선물
+say 체크 직후 날짜 이동
+click 선물 택배 보내기@0
+click #Next
+item c Done true
+click #Prev
+checked 선물 택배 보내기@0 > On
+say 체크 직후 Alt+F4
+click 노션 활용 특강@0
+key Menu+F4
+item d Done true
+visible false
+again
+say 체크 직후 종료
+dbl 신입생 세미나 준비@0
+click 신입생 세미나 준비@0
+quit
+item b Done true
+item b Star true
+say 재시작 후 유지
+start
+checked 선물 택배 보내기@0 > On
+checked 신입생 세미나 준비@0 > On
+order 계절수업 | 노션 | 신입생 | 선물
+right 신입생 세미나 준비@1
+shot out/menu.png
+click 완료 해제
+item b Done false
+quit

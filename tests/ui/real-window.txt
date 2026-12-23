@@ -1,0 +1,31 @@
+start
+place 700 200 320 510
+backdrop #00A0FF
+front
+cursors
+edges
+smooth right
+smooth bottom
+smooth left
+smooth top-left
+smooth bottom-right
+drag 316 506 20 20
+rectis 700 200 240 240
+place 700 200 320 510
+drag 100 20 150 60
+rectis 750 240 320 510
+clickat 60 20 2
+rectis 750 240 320 510
+click #Input
+scan ~
+scan gksrmf!
+wait 200
+scan ~
+wait 200
+has 한글
+key Menu+F4
+visible false
+again
+visible true
+fg true
+quit

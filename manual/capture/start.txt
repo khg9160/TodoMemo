@@ -1,0 +1,18 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 370
+snap out/base.png > 12
+click #Next
+has 12월 24일 목요일
+snap out/next.png > 12
+click #Prev
+click #Input
+type 영화 예매하기
+snap out/add-type.png > 12
+key Enter
+has 영화 예매하기
+snap out/add-done.png > 12
+click #Check@4
+wait 750
+snap out/add-check.png > 12
+quit

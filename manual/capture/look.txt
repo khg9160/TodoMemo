@@ -1,0 +1,15 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 330
+click #Gear
+click #Color-green
+snap out/set-green.png > 12
+click #Color-yellow
+place 700 200 320 400
+snap out/set.png > 12
+slide #Slider > 50
+snap out/set50.png > 12
+key Escape
+place 700 200 320 330
+snap out/clear50.png > 12
+quit

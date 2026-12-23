@@ -1,0 +1,54 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 오늘로 가져오기
+has 지난 할 일 2개
+click #Prev
+has 못 끝낸 일 1개
+click #Bring
+hasnt 어제 밀린 일
+click #Next
+has 어제 밀린 일
+has 지난 할 일 1개
+click #Bring
+has 밀린 일
+hasnt #Bring
+click #Undo
+has 지난 할 일 1개
+click #Bring
+say 완료 탭
+click #Tab2
+has 완료한 일
+has 최근 30일
+order 오늘 | 방청소하기 | 어제 | 언젠가 끝낸 일 | 성적 미리보기 뚫어보기 | 12월 21일 월요일 | 종강총회 장소 섭외
+hasnt 아주 옛날 일
+shot out/done.png
+click #More
+has 아주 옛날 일
+hasnt #More
+click #Check@1
+wait 650
+hasnt 언젠가 끝낸 일
+click #Check@2
+wait 650
+hasnt 종강총회 장소 섭외
+click #Tab1
+has 언젠가 끝낸 일
+click #Tab0
+click #Prev
+click #Prev
+has 12월 21일 월요일
+has 종강총회 장소 섭외
+quit
+say 실행하면 항상 오늘
+start
+has 12월 23일 수요일
+quit
+say 자정
+env TODOMEMO_NOW 2026-12-23T23:59:56
+start
+has 12월 23일 수요일
+wait 18000
+has 12월 24일 목요일
+has 오늘
+quit

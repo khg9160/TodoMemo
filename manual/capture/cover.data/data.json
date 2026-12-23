@@ -1,0 +1,11 @@
+{"Version":1,"NextOrder":300,"Tags":[{"Id":"class","Name":"수업","Color":0},{"Id":"lab","Name":"연구실","Color":1},{"Id":"club","Name":"동아리","Color":2},{"Id":"personal","Name":"개인","Color":3}],"Items":[
+{"Id":"b","Title":"발표 자료 만들기","Memo":"표지와 목차 정리\n그림 3장 넣기","TagId":"lab","Date":"2026-12-23","Due":"2026-12-30","Order":15},
+{"Id":"c","Title":"도서관 책 반납","Due":"2026-12-24","Star":true,"TagId":"personal","Date":"2026-12-23","Order":20},
+{"Id":"d","Title":"동아리 회의실 예약","TagId":"club","Date":"2026-12-23","Order":30},
+{"Id":"e","Title":"장보기 목록 적기","Date":"2026-12-23","Order":40},
+{"Id":"f","Title":"종강 모임 장소 찾기","TagId":"club","Date":"2026-12-28","Order":50},
+{"Id":"g","Title":"새해 달력 사기","TagId":"personal","Date":"2027-01-04","Order":60},
+{"Id":"s1","Title":"사진 정리하기","Order":100},
+{"Id":"s2","Title":"읽고 싶은 책 고르기","TagId":"personal","Order":110},
+{"Id":"s3","Title":"자전거 바퀴 고치기","Order":120}],
+"Repeats":[{"Id":"s","Group":"a","Title":"영어 단어 30개 외우기","TagId":"class","Kind":"weekday","Start":"2026-12-23","End":"2027-01-15","Order":10,"Occ":{}}],"DayOrder":{}}

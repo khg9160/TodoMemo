@@ -1,0 +1,6 @@
+{"Version":1,"NextOrder":20,"Tags":[{"Id":"class","Name":"수업","Color":0},{"Id":"lab","Name":"연구실","Color":1},{"Id":"club","Name":"동아리","Color":2},{"Id":"personal","Name":"개인","Color":3}],"Items":[
+{"Id":"b","Title":"발표 자료 만들기","Memo":"표지, 목차 정리\n그림 3장 넣기","TagId":"lab","Date":"2026-12-23","Due":"2026-12-30","Order":2},
+{"Id":"c","Title":"도서관 책 반납","TagId":"personal","Date":"2026-12-23","Due":"2026-12-24","Star":true,"Order":3},
+{"Id":"d","Title":"장보기 목록 적기","Date":"2026-12-23","Order":4},
+{"Id":"e","Title":"화분에 물 주기","TagId":"personal","Date":"2026-12-23","Done":true,"DoneAt":"2026-12-23T09:00:00","Order":5}],
+"Repeats":[{"Id":"s","Group":"a","Title":"영어 단어 30개 외우기","TagId":"class","Kind":"weekday","Start":"2026-12-22","End":"2027-01-09","Order":1,"Occ":{"2026-12-22":{"Done":true,"DoneAt":"2026-12-22T18:00:00"}}}],"DayOrder":{}}

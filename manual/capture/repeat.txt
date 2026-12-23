@@ -1,0 +1,27 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 480
+click #Input
+type 물 많이 마시기
+key Enter
+menu 물 많이 마시기 > 수정
+click #Kind-daily
+snap out/repeat-edit.png > 12
+click #EditSave
+place 700 200 320 370
+wait 200
+click #Check@4
+wait 750
+snap out/repeat-today.png > 12
+click #Next
+has 물 많이 마시기
+snap out/repeat-next.png > 12
+menu 물 많이 마시기 > 수정
+click #EditTitle
+type  (2리터)
+click #EditSave
+place 700 200 320 420
+has 이 날만
+has 이후 모두
+snap out/repeat-ask.png > 12
+quit

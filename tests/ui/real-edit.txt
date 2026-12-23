@@ -1,0 +1,27 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+backdrop #7FA6CC
+hover 노션 활용 특강@1
+click #EditBtn
+has 반복
+click #Tag-동아리
+click #EditMemo
+type 메모 한 줄
+key Return
+type 메모 두 줄
+click #EditSave
+has 동아리
+click 동아리
+hasnt 신입생 세미나 준비
+click #FilterOff
+clickat 300 485
+has 바탕색
+clickat 300 485
+hasnt 바탕색
+clickat 300 485
+drag 37 409 170 409
+shot out/slider.png
+clickat 100 200
+hasnt 바탕색
+quit
