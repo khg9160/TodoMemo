@@ -1,0 +1,128 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 1.25
+dpi 1.25
+snap out/dpi.png > 2.5
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+say 1.5
+dpi 1.5
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+say 1.75
+dpi 1.75
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+say 2
+dpi 2
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+say 2.25
+dpi 2.25
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+say 2.5
+dpi 2.5
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+say 3
+dpi 3
+broken 목록
+click #Tab1
+broken 언젠가
+click #Tab2
+broken 완료
+click #Tab0
+click #Title
+broken 달력
+key Escape
+click #Gear
+broken 설정
+key Escape
+menu 영어 단어 30개 외우기 > 수정
+broken 수정
+key Escape
+place 700 200 240 330
+broken 좁은 창
+click #Next
+broken 좁은 창 다른 날
+quit

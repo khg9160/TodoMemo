@@ -125,6 +125,15 @@ namespace TodoMemo
                 DragTo(SlotTop(rows[q[1]]) + q[2]);
                 return "ok";
             }
+            if (cmd == "dpi")   // 다른 화면 배율에서의 글자 배치
+            {
+                double k = double.Parse(arg, System.Globalization.CultureInfo.InvariantCulture);
+                VisualTreeHelper.SetRootDpi(this, new DpiScale(k, k));
+                foreach (var f in Tree(root)) f.InvalidateMeasure();
+                UpdateLayout();
+                return "ok";
+            }
+            if (cmd == "broken") { var bad = Tree(root).OfType<InkText>().Where(t => t.IsVisible && t.Broken()).Select(t => t.Text).ToList(); return bad.Count == 0 ? "none" : string.Join(", ", bad); }
             if (cmd == "dragdrop") { EndDrag(true); return "ok"; }
             if (cmd == "nocaret") { foreach (var b in Tree(root).OfType<TextBox>()) b.CaretBrush = Brushes.Transparent; return "ok"; }
             if (cmd == "where") { var w = HookFind(arg); if (w == null) return "ERR not found: " + arg; var a = w.TranslatePoint(new Point(), root); return FormattableString.Invariant($"{a.X} {a.Y} {w.ActualWidth} {w.ActualHeight}"); }

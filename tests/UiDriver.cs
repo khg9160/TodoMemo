@@ -146,7 +146,8 @@ static class UiDriver
         {
             case "click": case "dbl": case "menu": case "slide": case "type": case "key": case "clear": Ask(cmd + " " + arg); return true;
             case "tray": Ask("tray " + arg); return true;
-            case "snap": case "nocaret": case "snapmenu": case "dragshow": case "dragdrop": Ask(cmd + " " + arg); return true;
+            case "broken": { var t = Ask("broken"); Check("broken " + arg, t == "none", t); return true; }
+            case "dpi": case "snap": case "nocaret": case "snapmenu": case "dragshow": case "dragdrop": Ask(cmd + " " + arg); return true;
             case "where": Console.WriteLine("WHERE " + arg + " = " + Ask("where " + arg)); return true;
             case "hoverrow": Ask("hover " + arg); return true;
             case "trayis": { var t = Ask("tray ?"); Check("tray " + arg, t == arg, t); return true; }
