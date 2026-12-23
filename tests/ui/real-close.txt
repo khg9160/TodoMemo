@@ -1,0 +1,30 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+inside #Close
+click #Check@1
+click #Close
+wait 300
+visible false
+again
+visible true
+checked #Check@3 > On
+click #Next
+has 12월 24일 목요일
+click #Prev
+has 12월 23일 수요일
+place 700 200 240 300
+click #Next
+has 12월 24일 목요일
+click #Close
+wait 300
+visible false
+again
+place 700 200 320 510
+drag 299 12 340 60
+visible true
+click #Tab1
+click #Close
+wait 300
+visible false
+quit

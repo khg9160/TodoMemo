@@ -1,0 +1,12 @@
+env TODOMEMO_NOW 2026-12-30T12:00:00
+start
+place 700 200 320 330
+snap out/c1.png > 2
+place 700 200 240 330
+wait 200
+snap out/c2.png > 2
+click #Close
+visible false
+tray 열기
+visible true
+quit

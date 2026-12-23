@@ -162,10 +162,20 @@ namespace TodoMemo
 
             prev = IconButton("\uE76B", "Prev", "이전 날", () => GoTo(day.AddDays(-1)));
             next = IconButton("\uE76C", "Next", "다음 날", () => GoTo(day.AddDays(1)));
-            prev.HorizontalAlignment = HorizontalAlignment.Left; prev.Margin = new Thickness(10, 4, 0, 0);
-            next.HorizontalAlignment = HorizontalAlignment.Right; next.Margin = new Thickness(0, 4, 10, 0);
+            prev.HorizontalAlignment = HorizontalAlignment.Left; prev.Margin = new Thickness(28, 4, 0, 0);
+            next.HorizontalAlignment = HorizontalAlignment.Right; next.Margin = new Thickness(0, 4, 28, 0);
             head.Children.Add(prev);
             head.Children.Add(next);
+
+            // 스티커 메모처럼 오른쪽 위 구석에. 크기 조절 가장자리와 겹치지 않게 조금 띄운다.
+            var close = IconButton("\uE711", "Close", "닫기", Close, 11, 24);
+            close.ToolTip = "닫기 (시계 옆에 숨어 있어요)";
+            close.HorizontalAlignment = HorizontalAlignment.Right; close.VerticalAlignment = VerticalAlignment.Top;
+            close.Margin = new Thickness(0, 6, 6, 0);
+            close.Focusable = false;
+            head.Children.Add(close);
+            // 창이 좁으면 화살표를 좁혀 날짜와 닫기 버튼 사이에 들어가게 한다.
+            head.SizeChanged += (s, e) => prev.Width = next.Width = head.ActualWidth < 270 ? 24 : 30;
 
             var line = new Border { Height = 1, Background = Theme.Line, VerticalAlignment = VerticalAlignment.Bottom };
             Grid.SetRow(line, 1);

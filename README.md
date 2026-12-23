@@ -17,7 +17,7 @@
 
 ## 다운로드와 설치
 
-1. [Releases](../../releases/latest)에서 `TodoMemo-Setup-1.0.1.exe`를 내려받습니다.
+1. [Releases](../../releases/latest)에서 `TodoMemo-Setup-1.0.2.exe`를 내려받습니다.
 2. 실행하고 **설치**를 누릅니다. 관리자 권한은 필요 없습니다.
 
 윈도우 11에서 쓰도록 만들었고, 따로 설치할 프로그램은 없습니다.
@@ -33,7 +33,7 @@
 파일이 바뀌지 않았는지 확인하려면 PowerShell에서 아래 명령을 실행하고, 나온 값을 릴리스 설명의 SHA-256 값과 비교하세요.
 
 ```powershell
-Get-FileHash "$HOME\Downloads\TodoMemo-Setup-1.0.1.exe"
+Get-FileHash "$HOME\Downloads\TodoMemo-Setup-1.0.2.exe"
 ```
 
 ## 사용법
@@ -51,7 +51,7 @@ Get-FileHash "$HOME\Downloads\TodoMemo-Setup-1.0.1.exe"
 | 태그 모아 보기 | 태그 클릭. 다시 클릭하면 해제 |
 | 항상 위에 표시, 자동 실행, 종료 | 작업 표시줄 오른쪽 트레이 아이콘 우클릭 |
 
-창을 닫으면 종료되지 않고 트레이로 숨습니다.
+오른쪽 위 ✕를 누르면 종료되지 않고 시계 옆 트레이로 숨습니다.
 
 ## 데이터 저장 위치
 
