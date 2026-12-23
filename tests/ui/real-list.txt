@@ -9,6 +9,7 @@ type 다
 key Enter
 tap #Input
 dragto 다@1 > 가@1 > -12
+wait 400
 order 다 | 가 | 나
 hover 가@1
 click #Delete

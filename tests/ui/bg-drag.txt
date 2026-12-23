@@ -1,0 +1,33 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 330
+dragshow 3 > 3 > 0
+wait 200
+snap out/d1.png > 2
+dragshow 3 > 2 > 14
+wait 300
+snap out/d2.png > 2
+dragshow 3 > 1 > 6
+snap out/d3.png > 2
+wait 300
+snap out/d4.png > 2
+dragdrop
+wait 500
+snap out/d5.png > 2
+wait 500
+snap out/d6.png > 2
+order 영어 | 장보기 | 도서관 | 동아리
+say 아래로, 그리고 제자리에 놓기
+dragshow 0 > 2 > 0
+dragdrop
+wait 500
+order 장보기 | 도서관 | 영어 | 동아리
+dragshow 1 > 1 > 8
+dragdrop
+wait 500
+order 장보기 | 도서관 | 영어 | 동아리
+dragshow 3 > 0 > -40
+dragdrop
+wait 500
+order 동아리 | 장보기 | 도서관 | 영어
+quit

@@ -39,8 +39,8 @@ Wait-Builds
 if (-not $Test) {
   # 설치 파일: 앱을 품은 exe 하나
   $script:jobs = @()
-  Start-Build 'TodoMemo-Setup-1.0.0' @('/target:winexe', "/win32manifest:`"$root\setup\setup.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$out\TodoMemo.exe`",TodoMemo.exe") @("$root\setup\Setup.cs", "$root\setup\setup.manifest", "$out\TodoMemo.exe")
+  Start-Build 'TodoMemo-Setup-1.0.1' @('/target:winexe', "/win32manifest:`"$root\setup\setup.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$out\TodoMemo.exe`",TodoMemo.exe") @("$root\setup\Setup.cs", "$root\setup\setup.manifest", "$out\TodoMemo.exe")
   Wait-Builds
-  Get-FileHash "$out\TodoMemo-Setup-1.0.0.exe" | Format-List Hash, Path
+  Get-FileHash "$out\TodoMemo-Setup-1.0.1.exe" | Format-List Hash, Path
 }
 Write-Host "built: $($jobs.Name -join ', ')"

@@ -118,13 +118,11 @@ namespace TodoMemo
                 Snap(m, q[1].Trim(), 0, double.Parse(q[2]));
                 return "ok";
             }
-            if (cmd == "dragshow")   // 끄는 중의 모습: 끄는 줄 번호 > 놓일 자리 번호 (같은 완료 상태끼리 센 번호)
+            if (cmd == "dragshow")   // 끄는 중의 모습: 끄는 줄 번호 > 덮을 줄 번호 > 그 줄에서 내려온 거리 (같은 완료 상태끼리 센 번호)
             {
                 var q = arg.Split('>').Select(int.Parse).ToArray();
-                drag = rows[q[0]]; drag.El.Opacity = 0.45; dropAt = q[1];
-                AdornerLayer.GetAdornerLayer(list).Add(dropLine = new DropLine(list));
-                var before = rows[q[1] - 1].El;
-                dropLine.Y = before.TranslatePoint(new Point(), list).Y + before.ActualHeight;
+                if (drag == null) StartDrag(rows[q[0]]);
+                DragTo(SlotTop(rows[q[1]]) + q[2]);
                 return "ok";
             }
             if (cmd == "dragdrop") { EndDrag(true); return "ok"; }

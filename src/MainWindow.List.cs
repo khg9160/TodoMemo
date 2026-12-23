@@ -3,16 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 
 namespace TodoMemo
 {
     /// 세 탭의 목록과 할 일 한 줄.
     partial class MainWindow
     {
-        class Row { public Entry E; public Border El; public StackPanel Side; }
+        class Row { public Entry E; public Border El; public StackPanel Side, Tools; public TranslateTransform Move; public ScaleTransform Size; public Border Lift; public double Shift; }
         readonly List<Row> rows = new List<Row>();
         int doneDays = 30;
 
@@ -148,7 +149,7 @@ namespace TodoMemo
             g.Children.Add(side);
 
             var el = Id(new Border { Child = g, Padding = new Thickness(9, 9, 9, 9), CornerRadius = new CornerRadius(8), Background = Brushes.Transparent, Focusable = true, FocusVisualStyle = S("Focus") }, "Row", e.Title);
-            var row = new Row { E = e, El = el, Side = side };
+            var row = new Row { E = e, El = el, Side = side, Tools = tools };
             Stack(row);
             var hover = new SolidColorBrush(Color.FromArgb(0x0C, 0, 0, 0));
             el.MouseEnter += (s, a) => { if (drag == null) { el.Background = hover; tools.Visibility = Visibility.Visible; } };
@@ -240,22 +241,107 @@ namespace TodoMemo
         }
 
         // ---- 드래그로 순서 바꾸기 ----
+        // 집으면 살짝 작아져 마우스를 따라오고, 다른 줄은 비켜 자리를 만든다. 놓으면 그 자리로 가면서 원래 크기로 커진다.
 
+        const double LiftScale = 0.95;
         Point? dragFrom;
         Row drag;
+        List<Row> dragGroup;   // 함께 순서를 바꿀 수 있는 줄 (완료 상태가 같은 것끼리)
+        double dragGrab;       // 줄 위쪽 끝에서 마우스까지의 거리
         int dropAt;
-        DropLine dropLine;
 
-        /// 놓일 자리를 보여주는 선.
-        class DropLine : Adorner
+        static double SlotTop(Row r) { return System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(r.El).Y; }
+        static double Top(Row r) { return SlotTop(r) + (r.Move == null ? 0 : r.Move.Y); }
+
+        /// 지금 값에서 목표 값까지 부드럽게. 윈도우에서 애니메이션 효과를 껐으면 바로 바꾼다.
+        static void Ease(IAnimatable o, DependencyProperty p, double to, int ms, Action done = null)
         {
-            public double Y;
-            public DropLine(UIElement o) : base(o) { IsHitTestVisible = false; }
-            protected override void OnRender(DrawingContext dc)
+            if (!SystemParameters.ClientAreaAnimation)
             {
-                double w = ((FrameworkElement)AdornedElement).ActualWidth;
-                dc.DrawRoundedRectangle(Theme.Accent, null, new Rect(6, Y - 1.5, Math.Max(0, w - 15), 3), 1.5, 1.5);
+                o.BeginAnimation(p, null);
+                ((DependencyObject)o).SetValue(p, to);
+                if (done != null) done();
+                return;
             }
+            var a = new DoubleAnimation(to, TimeSpan.FromMilliseconds(ms)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
+            if (done != null) a.Completed += (s, e) => done();
+            o.BeginAnimation(p, a);
+        }
+
+        static void Movable(Row r)
+        {
+            if (r.Move != null) return;
+            r.Move = new TranslateTransform();
+            r.Size = new ScaleTransform();
+            r.El.RenderTransformOrigin = new Point(0.5, 0.5);
+            r.El.RenderTransform = new TransformGroup { Children = { r.Size, r.Move } };
+        }
+
+        static void PlaceAt(Row r, double offset) { Movable(r); r.Move.BeginAnimation(TranslateTransform.YProperty, null); r.Move.Y = offset; }
+
+        static void SlideTo(Row r, double offset)
+        {
+            if (r.Shift == offset) return;
+            Movable(r);
+            r.Shift = offset;
+            Ease(r.Move, TranslateTransform.YProperty, offset, 170);
+        }
+
+        /// 떠 있는 줄의 종이와 그림자. 글자가 흐려지지 않게 글자 뒤에 따로 깐다.
+        static void AddLift(Row r)
+        {
+            DropLift(r);
+            r.Lift = new Border { Background = Theme.PaperSolid, CornerRadius = new CornerRadius(8), Margin = new Thickness(-9), IsHitTestVisible = false, Effect = new DropShadowEffect { BlurRadius = 14, ShadowDepth = 3, Direction = 270, Opacity = 0.3 } };
+            Grid.SetColumnSpan(r.Lift, 3);
+            ((Grid)r.El.Child).Children.Insert(0, r.Lift);
+            Panel.SetZIndex(r.El, 1);
+        }
+        static void DropLift(Row r)
+        {
+            if (r.Lift == null) return;
+            ((Grid)r.El.Child).Children.Remove(r.Lift);
+            r.Lift = null;
+            Panel.SetZIndex(r.El, 0);
+        }
+
+        /// 제자리로 가면서 커지고 그림자가 사라진다.
+        static void Land(Row r)
+        {
+            var lift = r.Lift;
+            Ease(r.Move, TranslateTransform.YProperty, 0, 220);
+            Ease(r.Size, ScaleTransform.ScaleXProperty, 1, 220);
+            Ease(r.Size, ScaleTransform.ScaleYProperty, 1, 220);
+            Ease(lift, OpacityProperty, 0, 260, () => { if (r.Lift == lift) DropLift(r); });   // 그사이 다시 집었으면 그대로 둔다
+        }
+
+        void StartDrag(Row row)
+        {
+            drag = row;
+            dragGroup = rows.Where(r => r.E.Done == row.E.Done).ToList();
+            dropAt = dragGroup.IndexOf(row);
+            Movable(row);
+            AddLift(row);
+            row.El.Background = Brushes.Transparent;
+            row.Tools.Visibility = Visibility.Hidden;
+            Ease(row.Size, ScaleTransform.ScaleXProperty, LiftScale, 130);
+            Ease(row.Size, ScaleTransform.ScaleYProperty, LiftScale, 130);
+        }
+
+        /// 집은 줄의 위쪽 끝을 top 에 두고, 이웃 줄을 절반 넘게 덮으면 그 줄이 비킨다.
+        void DragTo(double top)
+        {
+            double h = drag.El.ActualHeight;
+            var end = dragGroup[dragGroup.Count - 1];
+            top = Math.Max(SlotTop(dragGroup[0]) - 6, Math.Min(SlotTop(end) + end.El.ActualHeight - h + 6, top));
+            PlaceAt(drag, top - SlotTop(drag));
+
+            int from = dragGroup.IndexOf(drag);
+            Func<int, double> mid = i => SlotTop(dragGroup[i]) + dragGroup[i].El.ActualHeight / 2;
+            dropAt = from;
+            while (dropAt > 0 && top < mid(dropAt - 1)) dropAt--;
+            if (dropAt == from) for (int i = from + 1; i < dragGroup.Count && top + h > mid(i); i++) dropAt = i + 1;
+            for (int i = 0; i < dragGroup.Count; i++)
+                if (i != from) SlideTo(dragGroup[i], i >= dropAt && i < from ? h : i > from && i < dropAt ? -h : 0);
         }
 
         void RowMove(Row row, MouseEventArgs a)
@@ -266,43 +352,47 @@ namespace TodoMemo
             {
                 if (dragFrom == null || (p - dragFrom.Value).Length < 5) return;
                 if (rows.Count(r => r.E.Done == row.E.Done) < 2) return;
-                drag = row;
-                row.El.Opacity = 0.45;
-                row.El.Background = Brushes.Transparent;
-                AdornerLayer.GetAdornerLayer(list).Add(dropLine = new DropLine(list));
+                dragGrab = p.Y - Top(row);
+                StartDrag(row);
                 row.El.CaptureMouse();
             }
             var y = a.GetPosition(scroll).Y;
             if (y < 24) scroll.ScrollToVerticalOffset(scroll.VerticalOffset - 8);
             else if (y > scroll.ActualHeight - 24) scroll.ScrollToVerticalOffset(scroll.VerticalOffset + 8);
-
-            var group = rows.Where(r => r.E.Done == drag.E.Done).ToList();
-            dropAt = 0;
-            double lineY = 0;
-            for (int i = 0; i < group.Count; i++)
-            {
-                double top = group[i].El.TranslatePoint(new Point(), list).Y, h = group[i].El.ActualHeight;
-                if (i == 0) lineY = top;
-                if (p.Y > top + h / 2) { dropAt = i + 1; lineY = top + h; }
-            }
-            dropLine.Y = lineY;
-            dropLine.InvalidateVisual();
+            DragTo(p.Y - dragGrab);
         }
 
         void EndDrag(bool drop)
         {
             var row = drag;
-            drag = null; dragFrom = null;
-            AdornerLayer.GetAdornerLayer(list).Remove(dropLine);
-            row.El.Opacity = 1;
+            var group = dragGroup;
+            drag = null; dragFrom = null; dragGroup = null;
             row.El.ReleaseMouseCapture();
-            if (!drop) return;
-            var group = rows.Where(r => r.E.Done == row.E.Done).ToList();
             int from = group.IndexOf(row);
-            SavePending();
-            if (dropAt == from || dropAt == from + 1) return;
+            if (drop) SavePending();
+            if (!drop || dropAt == from || dropAt == from + 1)
+            {
+                foreach (var r in group) if (r != row) SlideTo(r, 0);
+                Land(row);
+                return;
+            }
+            // 순서는 바로 저장하고, 새로 그린 줄들이 방금 보이던 자리에서 출발해 제자리로 간다.
+            var seen = group.ToDictionary(r => BoxKey(r.E), Top);
+            var key = BoxKey(row.E);
+            double size = row.Size.ScaleX;
             repo.Reorder(row.E.Date, row.E.Key, dropAt < group.Count ? group[dropAt].E.Key : null, dropAt > 0 ? group[dropAt - 1].E.Key : null);
             Refresh();
+            UpdateLayout();
+            foreach (var r in rows)
+            {
+                double was;
+                if (!seen.TryGetValue(BoxKey(r.E), out was)) continue;
+                PlaceAt(r, was - SlotTop(r));
+                if (BoxKey(r.E) != key) { Ease(r.Move, TranslateTransform.YProperty, 0, 170); continue; }
+                r.Size.ScaleX = r.Size.ScaleY = size;
+                AddLift(r);
+                Land(r);
+            }
         }
     }
 }

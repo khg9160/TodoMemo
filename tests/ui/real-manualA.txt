@@ -17,6 +17,7 @@ has 12월 24일 목요일
 click #Prev
 say 5쪽
 dragto 장보기 목록 적기@1 > 도서관 책 반납@1 > -12
+wait 400
 order 영어 | 장보기 | 도서관 | 동아리
 say 6쪽
 click #Title

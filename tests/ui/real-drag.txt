@@ -1,0 +1,29 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+backdrop #7FA6CC
+dragto 영어 단어 30개 외우기@1 > 동아리 회의실 예약@1 > 0
+wait 400
+order 도서관 | 동아리 | 영어 | 장보기
+dragto 장보기 목록 적기@1 > 도서관 책 반납@1 > -12
+wait 400
+order 장보기 | 도서관 | 동아리 | 영어
+dragto 도서관 책 반납@1 > 도서관 책 반납@1 > 9
+wait 400
+order 장보기 | 도서관 | 동아리 | 영어
+dragto 도서관 책 반납@1 > 장보기 목록 적기@1 > -300
+dragto 도서관 책 반납@1 > 영어 단어 30개 외우기@1 > 200
+wait 400
+order 장보기 | 동아리 | 영어 | 도서관
+click #Check@0
+wait 900
+order 동아리 | 영어 | 도서관 | 장보기
+dragto 동아리 회의실 예약@1 > 장보기 목록 적기@1 > 0
+wait 400
+order 영어 | 도서관 | 동아리 | 장보기
+hover 영어 단어 30개 외우기@1
+click #EditBtn
+has 반복
+key Escape
+shot out/end.png
+quit

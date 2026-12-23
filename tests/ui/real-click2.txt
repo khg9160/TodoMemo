@@ -18,6 +18,7 @@ checked 계절수업 듣고 녹음하기@0 > Off
 checked 신입생 세미나 준비@0 > Off
 say 글자를 끌어 순서 변경
 dragto 노션 활용 특강@1 > 신입생 세미나 준비@1 > -20
+wait 400
 order 계절수업 | 노션 | 신입생 | 선물
 say 체크 직후 날짜 이동
 click 선물 택배 보내기@0
