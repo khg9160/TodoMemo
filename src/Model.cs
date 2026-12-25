@@ -57,8 +57,10 @@ namespace TodoMemo
         public bool Matches(string date)
         {
             if (string.CompareOrdinal(date, Start) < 0 || End != null && string.CompareOrdinal(date, End) > 0) return false;
-            int w = (int)Dates.Parse(date).DayOfWeek;
-            return Kind == "daily" || Kind == "weekday" && w >= 1 && w <= 5 || Kind == "weekly" && Days.Contains(w);
+            var d = Dates.Parse(date);
+            int w = (int)d.DayOfWeek;
+            // 평일은 공휴일을 뺀 월~금. 이미 체크하거나 고친 날은 공휴일이어도 기록을 남겨 둔다.
+            return Kind == "daily" || Kind == "weekday" && w >= 1 && w <= 5 && (Holidays.Name(d) == null || At(date) != null) || Kind == "weekly" && Days.Contains(w);
         }
 
         public Occ At(string date) { Occ o; return Occ.TryGetValue(date, out o) ? o : null; }

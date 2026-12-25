@@ -2,8 +2,14 @@ env TODOMEMO_NOW 2026-12-25T12:00:00
 start
 place 700 200 320 510
 has 오늘 · 성탄절
+say 평일 반복은 공휴일에 쉰다
+hasnt 영어 단어 30개 외우기
 click #Title
 wait 200
+has #D2026-12-24-dot
+hasnt #D2026-12-25-dot
+has #D2026-12-28-dot
+hasnt #D2027-01-01-dot
 has 25일 성탄절
 snap out/h1.png > 2
 click #CalNext
@@ -23,6 +29,7 @@ click #CalExtra
 has 오늘 · 성탄절
 click #Prev
 hasnt 성탄절
+has 영어 단어 30개 외우기
 click #Title
 wait 200
 snap out/h3.png > 2

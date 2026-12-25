@@ -27,7 +27,7 @@ static class ModelTests
         var r = Rep(Rule("daily", "2026-12-21", "2026-12-24"));
         Is("daily range", Days(r, 19, 27), "21R 22R 23R 24R");
         r = Rep(Rule("weekday", "2026-12-22", "2027-01-09"));
-        Is("weekday", Days(r, 18, 31), "22R 23R 24R 25R 28R 29R 30R 31R");
+        Is("weekday", Days(r, 18, 31), "22R 23R 24R 28R 29R 30R 31R");
         Is("weekday next year", Titles(r, "2027-01-08") + "/" + Titles(r, "2027-01-09") + "/" + Titles(r, "2027-01-11"), "R//");
         r = Rep(Rule("weekly", "2026-12-20", null, 1, 6));
         Is("weekly mon+sat, no end", Days(r, 14, 31) + Titles(r, "2030-01-05"), "21R 26R 28RR");
@@ -152,6 +152,16 @@ static class ModelTests
         Is("holiday names", string.Join("/", new[] { "2027-02-07", "2027-02-08", "2028-10-03", "2025-05-05", "2026-12-24", "2026-12-25" }.Select(d => Holidays.Name(Dates.Parse(d)) ?? "-")), "설날/설 연휴/추석, 개천절/어린이날, 부처님 오신 날/-/성탄절");
         Is("two substitutes do not collide", days(2039).Contains("1001 1002 1003 1004+ 1005+"), true);
         Is("every supported year works", Enumerable.Range(2020, 40).Count(y => days(y) != ""), 27);
+
+        // 평일 반복은 공휴일에 쉰다
+        Func<string> shown = () => string.Join(",", Enumerable.Range(21, 11).Where(x => r.ForDate("2026-12-" + x).Any(e => e.Title == "R")));
+        r = Rep(Rule("weekday", "2026-12-21", null)); Is("weekday skips holiday", shown(), "21,22,23,24,28,29,30,31");
+        Is("no dot on holiday", r.OpenDates(new DateTime(2026, 12, 24), new DateTime(2026, 12, 28)).Count, 2);
+        r.D.Repeats[0].Occ["2026-12-25"] = new Occ { Done = true, DoneAt = "2026-12-25T09:00:00" };
+        Is("done holiday record stays", shown() + r.AllDone().Count, "21,22,23,24,25,28,29,30,311");
+        s = r.SpecOf(On(r, "2026-12-23")); s.Memo = "m"; r.SaveFuture(On(r, "2026-12-23"), s); Is("record survives future edit", shown() + r.AllDone().Count, "21,22,23,24,25,28,29,30,311");
+        r = Rep(Rule("weekly", "2026-12-21", null, 1, 2, 3, 4, 5)); Is("picked days include holiday", shown(), "21,22,23,24,25,28,29,30,31");
+        r = Rep(Rule("daily", "2026-12-24", "2026-12-26")); Is("daily includes holiday", shown(), "24,25,26");
 
         Files();
         Console.WriteLine((fails == 0 ? "ALL OK" : fails + " FAILED") + " (" + passes + " pass)");

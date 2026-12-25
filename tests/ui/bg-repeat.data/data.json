@@ -1,11 +1,11 @@
 {"Version":1,"NextOrder":20,"Items":[
-{"Id":"b","Title":"신입생 세미나 준비","Memo":"12/28 거리기반 손실함수 종류\n01/11 차원축소 발표","TagId":"lab","Date":"2026-12-23","Done":false,"Order":2},
-{"Id":"c","Title":"선물 택배 보내기","TagId":"personal","Date":"2026-12-23","Done":false,"Order":3},
-{"Id":"d","Title":"노션 활용 특강","Date":"2026-12-23","Done":false,"Order":4},
-{"Id":"e","Title":"방청소하기","TagId":"personal","Date":"2026-12-23","Done":true,"DoneAt":"2026-12-23T09:00:00","Order":5},
+{"Id":"b","Title":"신입생 세미나 준비","Memo":"12/28 거리기반 손실함수 종류\n01/11 차원축소 발표","TagId":"lab","Date":"2026-12-16","Done":false,"Order":2},
+{"Id":"c","Title":"선물 택배 보내기","TagId":"personal","Date":"2026-12-16","Done":false,"Order":3},
+{"Id":"d","Title":"노션 활용 특강","Date":"2026-12-16","Done":false,"Order":4},
+{"Id":"e","Title":"방청소하기","TagId":"personal","Date":"2026-12-16","Done":true,"DoneAt":"2026-12-16T09:00:00","Order":5},
 {"Id":"f","Title":"오픽 자습방법 알아보기","TagId":"personal","Date":null,"Order":6},
 {"Id":"g","Title":"비지도 학습일 때 손실함수 찾아보기","TagId":"lab","Date":null,"Order":7},
 {"Id":"h","Title":"방학 세미나 주제 정하기","TagId":"club","Date":null,"Order":8},
-{"Id":"i","Title":"성적 미리보기 뚫어보기","Date":"2026-12-22","Done":true,"DoneAt":"2026-12-22T20:00:00","Order":9},
-{"Id":"j","Title":"종강총회 장소 섭외","TagId":"club","Date":"2026-12-21","Done":true,"DoneAt":"2026-12-21T09:00:00","Order":10}],
-"Repeats":[{"Id":"s","Group":"a","Title":"계절수업 듣고 녹음하기","Memo":"","TagId":"class","Kind":"weekday","Start":"2026-12-22","End":"2027-01-09","Order":1,"Occ":{"2026-12-22":{"Done":true,"DoneAt":"2026-12-22T18:00:00"}}}],"DayOrder":{}}
+{"Id":"i","Title":"성적 미리보기 뚫어보기","Date":"2026-12-15","Done":true,"DoneAt":"2026-12-15T20:00:00","Order":9},
+{"Id":"j","Title":"종강총회 장소 섭외","TagId":"club","Date":"2026-12-14","Done":true,"DoneAt":"2026-12-14T09:00:00","Order":10}],
+"Repeats":[{"Id":"s","Group":"a","Title":"계절수업 듣고 녹음하기","Memo":"","TagId":"class","Kind":"weekday","Start":"2026-12-15","End":"2027-01-09","Order":1,"Occ":{"2026-12-15":{"Done":true,"DoneAt":"2026-12-15T18:00:00"}}}],"DayOrder":{}}

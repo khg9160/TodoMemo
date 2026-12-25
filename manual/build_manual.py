@@ -253,7 +253,7 @@ def p8(p):
     p.oval(a, "Kind-daily", pad=.5)
     tx, ty = a.el("Kind-daily")
     p.cursor(tx + 2, ty + 2, 1)
-    p.cap(a, "정하기", "수정 창에서 ‘매일’을 골라요. 평일만, 또는 원하는 요일만 고를 수도 있어요.")
+    p.cap(a, "정하기", "수정 창에서 ‘매일’을 골라요. 평일(공휴일 빼고)이나 원하는 요일만 골라도 돼요.")
     nw = 88
     x1, x2 = 93, W - M - nw
     b = p.note("repeat-today", x1, TOP, nw, 19)

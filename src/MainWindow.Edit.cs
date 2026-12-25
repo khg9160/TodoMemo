@@ -126,6 +126,7 @@ namespace TodoMemo
                         if (kind == "weekly" && spec.Days.Count == 0) spec.Days.Add((int)Dates.Parse(spec.Start).DayOfWeek);
                         drawRepeat();
                     });
+                    if (kind == "weekday") b.ToolTip = "월요일부터 금요일까지, 공휴일은 빼고";
                     b.Tag = spec.Kind == kind ? "on" : null;
                     kinds.Children.Add(b);
                 }
@@ -221,7 +222,7 @@ namespace TodoMemo
             if (s.Kind == null || tab == Tab.Done) return;
             var probe = new Segment { Kind = s.Kind, Days = s.Days, Start = s.Start, End = s.End };
             if (tab == Tab.Day && probe.Matches(DayKey)) return;
-            for (var d = Dates.Parse(from); d < Dates.Parse(from).AddDays(8); d = d.AddDays(1))
+            for (var d = Dates.Parse(from); d < Dates.Parse(from).AddDays(15); d = d.AddDays(1))
                 if (probe.Matches(Dates.Key(d))) { Toast(Dates.Long(d) + "부터 반복돼요"); return; }
             Toast("정한 기간 안에 해당하는 요일이 없어요");
         }

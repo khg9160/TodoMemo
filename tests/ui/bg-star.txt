@@ -44,7 +44,7 @@ click #EditSave
 hasnt D-7
 menu 선물 택배 보내기 > 수정
 click #DueDate
-click #D2026-12-25-dot
+click #D2026-12-25
 click #Kind-daily
 click #EditSave
 hasnt D-2
