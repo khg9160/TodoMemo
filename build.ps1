@@ -28,7 +28,7 @@ $assets = "$root\src\Styles.xaml", "$root\assets\app.ico", "$root\src\app.manife
 Start-Build 'TodoMemo' @('/target:winexe', "/win32manifest:`"$root\src\app.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$root\src\Styles.xaml`",Styles.xaml", "/res:`"$root\assets\app.ico`",app.ico") (@(Get-ChildItem "$root\src\*.cs" | ForEach-Object FullName) + $assets)
 if ($Test) {
   Start-Build 'UiDriver' @("/target:exe", "/win32manifest:`"$root\src\app.manifest`"") @("$root\tests\UiDriver.cs")
-  if (Test-Path "$root\tests\ModelTests.cs") { Start-Build 'ModelTests' @("/target:exe", "/win32manifest:`"$root\src\app.manifest`"") @('tests\ModelTests.cs','src\Model.cs','src\Clock.cs','src\Storage.cs' | ForEach-Object { "$root\$_" }) }
+  if (Test-Path "$root\tests\ModelTests.cs") { Start-Build 'ModelTests' @("/target:exe", "/win32manifest:`"$root\src\app.manifest`"") @('tests\ModelTests.cs','src\Model.cs','src\Clock.cs','src\Holidays.cs','src\Storage.cs' | ForEach-Object { "$root\$_" }) }
 }
 function Wait-Builds {
   $bad = $false
@@ -39,8 +39,8 @@ Wait-Builds
 if (-not $Test) {
   # 설치 파일: 앱을 품은 exe 하나
   $script:jobs = @()
-  Start-Build 'TodoMemo-Setup-1.1.0' @('/target:winexe', "/win32manifest:`"$root\setup\setup.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$out\TodoMemo.exe`",TodoMemo.exe") @("$root\setup\Setup.cs", "$root\setup\setup.manifest", "$out\TodoMemo.exe")
+  Start-Build 'TodoMemo-Setup-1.2.0' @('/target:winexe', "/win32manifest:`"$root\setup\setup.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$out\TodoMemo.exe`",TodoMemo.exe") @("$root\setup\Setup.cs", "$root\setup\setup.manifest", "$out\TodoMemo.exe")
   Wait-Builds
-  Get-FileHash "$out\TodoMemo-Setup-1.1.0.exe" | Format-List Hash, Path
+  Get-FileHash "$out\TodoMemo-Setup-1.2.0.exe" | Format-List Hash, Path
 }
 Write-Host "built: $($jobs.Name -join ', ')"

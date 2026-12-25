@@ -92,6 +92,18 @@ namespace TodoMemo
 
         // ---- 달력 ----
 
+        static readonly Brush DayInk = new SolidColorBrush(Palette.C("#222222")), DayPale = new SolidColorBrush(Palette.C("#9A9A9A")),
+            Red = new SolidColorBrush(Palette.C("#C42B1C")), RedPale = new SolidColorBrush(Palette.C("#DB9A94")),
+            Blue = new SolidColorBrush(Palette.C("#2563B0")), BluePale = new SolidColorBrush(Palette.C("#94AFD2"));
+
+        /// 한국 달력처럼 일요일과 공휴일은 빨간색, 토요일은 파란색. 다른 달의 날짜는 옅게.
+        static Brush DayBrush(DayOfWeek w, bool holiday, bool pale)
+        {
+            if (holiday || w == DayOfWeek.Sunday) return pale ? RedPale : Red;
+            if (w == DayOfWeek.Saturday) return pale ? BluePale : Blue;
+            return pale ? DayPale : DayInk;
+        }
+
         void OnDateClick() { OpenCalendar(day, null, GoTo, "오늘로 이동", () => GoTo(Clock.Today)); }
 
         /// 날짜를 고르는 달력. 날짜 이동, 날짜 정하기, 반복 시작일과 종료일에 함께 쓴다.
@@ -116,9 +128,11 @@ namespace TodoMemo
             panel.Children.Add(top);
 
             var week = new UniformGrid { Columns = 7, Margin = new Thickness(0, 0, 0, 4) };
-            foreach (var d in "일월화수목금토") week.Children.Add(new TextBlock { Text = d.ToString(), FontSize = 12, Foreground = Brushes.DimGray, HorizontalAlignment = HorizontalAlignment.Center });
+            for (int i = 0; i < 7; i++) week.Children.Add(new TextBlock { Text = "일월화수목금토"[i].ToString(), FontSize = 12, Foreground = i % 6 == 0 ? DayBrush((DayOfWeek)i, false, false) : Brushes.DimGray, HorizontalAlignment = HorizontalAlignment.Center });
             panel.Children.Add(week);
             panel.Children.Add(grid);
+            var names = Id(new WrapPanel { Margin = new Thickness(6, 6, 0, 0) }, "CalHolidays");
+            panel.Children.Add(names);
 
             draw = () =>
             {
@@ -132,16 +146,25 @@ namespace TodoMemo
                     var d = first.AddDays(i);
                     bool sel = selected == d, now = d == Clock.Today, dot = open.Contains(Dates.Key(d));
                     var num = new TextBlock { Text = d.Day.ToString(), FontSize = 14, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-                    if (sel) { num.Foreground = Brushes.White; num.FontWeight = FontWeights.Bold; }
-                    else if (now) { num.Foreground = Theme.Accent; num.FontWeight = FontWeights.Bold; }
-                    else num.Foreground = d.Month == month.Month ? new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x22)) : new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0x9A));
+                    var holiday = Holidays.Name(d);
+                    num.Foreground = sel ? Brushes.White : DayBrush(d.DayOfWeek, holiday != null, d.Month != month.Month);
+                    if (sel || now) num.FontWeight = FontWeights.Bold;
                     var cell = new Grid();
+                    if (now && !sel) cell.Children.Add(new Border { BorderBrush = Theme.Accent, BorderThickness = new Thickness(1.5), CornerRadius = new CornerRadius(8) });
                     cell.Children.Add(num);
                     if (dot) cell.Children.Add(new Ellipse { Width = 4, Height = 4, Fill = sel ? Brushes.White : Theme.Accent, VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 3) });
-                    var b = Id(new Button { Style = S("Flat"), Content = cell, Height = 35, Padding = new Thickness(0), HorizontalContentAlignment = HorizontalAlignment.Stretch, Background = sel ? Theme.Accent : Brushes.Transparent }, "D" + Dates.Key(d) + (dot ? "-dot" : ""), Dates.Long(d) + (dot ? ", 할 일 있음" : ""));
+                    var b = Id(new Button { Style = S("Flat"), Content = cell, Height = 35, Padding = new Thickness(0), HorizontalContentAlignment = HorizontalAlignment.Stretch, Background = sel ? Theme.Accent : Brushes.Transparent }, "D" + Dates.Key(d) + (dot ? "-dot" : ""), Dates.Long(d) + (holiday != null ? ", " + holiday : "") + (dot ? ", 할 일 있음" : ""));
+                    if (holiday != null) b.ToolTip = holiday;
                     num.Margin = new Thickness(0, 7, 0, 8);
                     b.Click += (s, e) => { CloseCard(layer); pick(d); };
                     grid.Children.Add(b);
+                }
+                names.Children.Clear();
+                foreach (var h in Holidays.InMonth(month))
+                {
+                    var l = Label(h.Key.Day + "일 " + h.Value, 12);
+                    l.Foreground = Red; l.Margin = new Thickness(0, 0, 12, 2);
+                    names.Children.Add(l);
                 }
             };
             draw();

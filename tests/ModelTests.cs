@@ -142,6 +142,17 @@ static class ModelTests
         s = r.SpecOf(On(r, "2026-12-25")); s.Memo = "m"; s.CountDown = false; r.SaveOne(On(r, "2026-12-25"), s); Is("one-day edit turns it off everywhere", until("2026-12-21") + until("2026-12-26"), "--");
         s = r.SpecOf(On(r, "2026-12-26")); s.Kind = null; s.CountDown = false; r.SetCountDown(r.D.Repeats[0].Group, true); r.SaveOne(On(r, "2026-12-26"), s); Is("detached day has none", until("2026-12-26") + until("2026-12-27"), "-2026-12-30");
 
+        // 공휴일: 2026년은 천문연구원 표와 규정, 2027년은 월력요항, 2028년은 규정으로 계산한 목록과 대조
+        Func<int, string> days = y => string.Join(" ", Enumerable.Range(1, 12).SelectMany(m => Holidays.InMonth(new DateTime(y, m, 1))).Select(h => h.Key.ToString("MMdd") + (h.Value == "대체공휴일" ? "+" : "")));
+        Is("holidays 2024", days(2024), "0101 0209 0210 0211 0212+ 0301 0410 0505 0506+ 0515 0606 0815 0916 0917 0918 1001 1003 1009 1225");
+        Is("holidays 2025", days(2025), "0101 0127 0128 0129 0130 0301 0303+ 0505 0506+ 0603 0606 0815 1003 1005 1006 1007 1008+ 1009 1225");
+        Is("holidays 2026", days(2026), "0101 0216 0217 0218 0301 0302+ 0501 0505 0524 0525+ 0603 0606 0717 0815 0817+ 0924 0925 0926 1003 1005+ 1009 1225");
+        Is("holidays 2027", days(2027), "0101 0206 0207 0208 0209+ 0301 0501 0503+ 0505 0513 0606 0717 0719+ 0815 0816+ 0914 0915 0916 1003 1004+ 1009 1011+ 1225 1227+");
+        Is("holidays 2028", days(2028), "0101 0126 0127 0128 0301 0412 0501 0502 0505 0606 0717 0815 1002 1003 1004 1005+ 1009 1225");
+        Is("holiday names", string.Join("/", new[] { "2027-02-07", "2027-02-08", "2028-10-03", "2025-05-05", "2026-12-24", "2026-12-25" }.Select(d => Holidays.Name(Dates.Parse(d)) ?? "-")), "설날/설 연휴/추석, 개천절/어린이날, 부처님 오신 날/-/성탄절");
+        Is("two substitutes do not collide", days(2039).Contains("1001 1002 1003 1004+ 1005+"), true);
+        Is("every supported year works", Enumerable.Range(2020, 40).Count(y => days(y) != ""), 27);
+
         Files();
         Console.WriteLine((fails == 0 ? "ALL OK" : fails + " FAILED") + " (" + passes + " pass)");
         return fails;

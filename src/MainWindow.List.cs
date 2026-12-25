@@ -32,6 +32,8 @@ namespace TodoMemo
             {
                 title.Text = Dates.Long(day);
                 subtitle.Text = day == today ? "오늘" : day.Year != today.Year ? day.Year + "년" : "";
+                var holiday = Holidays.Name(day);
+                if (holiday != null) subtitle.Text += (subtitle.Text == "" ? "" : " · ") + holiday;
             }
             else if (tab == Tab.Someday) { title.Text = "언젠가 할 일"; subtitle.Text = repo.ForSomeday().Count + "개"; }
             else { title.Text = "완료한 일"; subtitle.Text = "최근 " + doneDays + "일"; }

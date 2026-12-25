@@ -1,5 +1,5 @@
 """설명서 만들기: 종이 바탕(이미지) + 실제 화면 캡처 + 글자(HTML) -> PDF -> 확인용 이미지
-사용법: python manual/build_manual.py [쪽번호 ...]      (없으면 전부 만들어 할일위젯_사용법.pdf 로 저장)"""
+사용법: python manual/build_manual.py [쪽번호 ...]      (없으면 전부 만들어 할일메모_사용법.pdf 로 저장)"""
 import os, shutil, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -174,7 +174,7 @@ def p6(p):
     tx, ty = m.el("D2026-12-28-dot")
     p.ring(tx, ty, 5.6)
     p.cursor(tx + 2.2, ty + 2.2, .85)
-    p.cap(m, "달력에서 고르기", "가고 싶은 날을 누르세요. 점이 있는 날에는 아직 안 끝낸 일이 있어요.")
+    p.cap(m, "달력에서 고르기", "가고 싶은 날을 누르세요. 점은 안 끝낸 일이 있는 날, 빨간 날은 공휴일이에요.")
     cy = c.iy + c.h / 2
     p.flow(f"M{M + w + 3} {cy} H{mx - 3.5}")
 
@@ -456,7 +456,7 @@ def main():
     page = OUT / "manual.html"
     page.write_text(f'<!doctype html><html lang="ko"><meta charset="utf-8"><title>할 일 메모 사용법</title><style>{CSS}</style><body>{DEFS}{"".join(parts)}</body></html>', "utf-8")
     whole = len(want) == len(PAGES)
-    pdf = OUT / ("할일위젯_사용법.pdf" if whole else "미리보기.pdf")
+    pdf = OUT / ("할일메모_사용법.pdf" if whole else "미리보기.pdf")
     edge = next(p for p in (Path(os.environ[v]) / "Microsoft/Edge/Application/msedge.exe" for v in ("ProgramFiles(x86)", "ProgramFiles")) if p.exists())
     subprocess.run([str(edge), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={OUT / 'edge'}", "--no-pdf-header-footer", "--virtual-time-budget=10000", f"--print-to-pdf={pdf}", page.as_uri()], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=100)
     import pymupdf
