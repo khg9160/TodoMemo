@@ -97,11 +97,44 @@ namespace TodoMemo
             return Tree(root).Where(f => q[0] == '#' ? AutomationProperties.GetAutomationId(f) == q.Substring(1) : NameOf(f) == q).Skip(n).FirstOrDefault();
         }
 
+        static object Peek(object o, string name)
+        {
+            const System.Reflection.BindingFlags F = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+            for (var t = o as Type ?? o.GetType(); t != null; t = t.BaseType)
+            {
+                var f = t.GetField(name, F); if (f != null) return f.GetValue(f.IsStatic ? null : o);
+                var p = t.GetProperty(name, F); if (p != null) return p.GetValue(o, null);
+            }
+            return null;
+        }
+
+        /// 아직 돌고 있는 애니메이션들. 가만히 있을 때는 비어 있어야 한다.
+        string Clocks()
+        {
+            var context = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext").GetMethod("From", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public).Invoke(null, new object[] { Dispatcher });
+            var group = Peek(Peek(context, "TimeManager"), "TimeManagerClock") ?? Peek(Peek(context, "TimeManager"), "_timeManagerClock");
+            var found = new List<string>();
+            foreach (var x in (System.Collections.IEnumerable)(Peek(group, "InternalRootChildren") ?? Peek(group, "_rootChildren") ?? new object[0]))
+            {
+                var c = (x is WeakReference ? ((WeakReference)x).Target : x) as System.Windows.Media.Animation.Clock;
+                if (c == null || c.CurrentState != System.Windows.Media.Animation.ClockState.Active) continue;
+                found.Add(c.Timeline.GetType().Name + " " + c.Timeline.RepeatBehavior + " " + c.Timeline.Duration);
+            }
+            var focus = Keyboard.FocusedElement as FrameworkElement;
+            return found.Count + " active [" + string.Join("; ", found) + "] focus=" + (focus == null ? "none" : NameOf(focus) + "/" + focus.GetType().Name + "/" + focus.IsVisible) + " window active=" + IsActive + " foreground=" + (Native.GetForegroundWindow() == hwnd);
+        }
+
         string HookRun(string line)
         {
             int sp = line.IndexOf(' ');
             string cmd = sp < 0 ? line : line.Substring(0, sp), arg = sp < 0 ? "" : line.Substring(sp + 1);
             if (cmd == "dump") return string.Join(" | ", Tree(root).Where(f => (f is InkText || f is TextBlock) && f.IsVisible).Select(NameOf).Where(s => !string.IsNullOrEmpty(s) && s[0] < 0xE000));
+            if (cmd == "clocks") return Clocks();
+            if (cmd == "mem")
+            {
+                for (int i = 0; i < 3; i++) { GC.Collect(); GC.WaitForPendingFinalizers(); }
+                using (var me = System.Diagnostics.Process.GetCurrentProcess()) return "managed " + GC.GetTotalMemory(true) / 1024 + "KB private " + me.PrivateMemorySize64 / 1024 / 1024 + "MB handles " + me.HandleCount + " threads " + me.Threads.Count;
+            }
             if (cmd == "tray") return TrayHook(arg);
             if (cmd == "snap") { foreach (var b in Tree(root).OfType<TextBox>()) b.CaretBrush = Brushes.Transparent; UpdateLayout(); var q = arg.Split('>'); Snap(root, q[0].Trim(), 8, q.Length > 1 ? double.Parse(q[1]) : 3); return "ok"; }
             if (cmd == "hover") { DependencyObject h = HookFind(arg); while (!(h is Border && AutomationProperties.GetAutomationId(h) == "Row")) h = VisualTreeHelper.GetParent(h); ((UIElement)h).RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = MouseEnterEvent }); return "ok"; }

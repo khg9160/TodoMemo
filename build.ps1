@@ -7,7 +7,7 @@ $fx = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $out = if ($Test) { "$root\build\test" } else { "$root\build" }
 if ($OutDir) { $out = $OutDir }
 New-Item -ItemType Directory -Force $out | Out-Null
-$common = @('/nologo','/nostdlib','/langversion:latest','/optimize+','/debug-','/deterministic','/unsafe','/utf8output','/codepage:65001','/nowarn:1701,1702')
+$common = @('/nologo','/nostdlib','/langversion:latest','/optimize+','/debug-','/deterministic','/highentropyva+','/unsafe','/utf8output','/codepage:65001','/nowarn:1701,1702')
 $common += "/define:$(if ($Test) {'TESTHOOKS'} else {'RELEASE'})"
 $common += 'mscorlib','System','System.Core','System.Drawing','System.Windows.Forms','System.Xaml','System.Xml','System.Web.Extensions' | ForEach-Object { "/r:`"$fx\$_.dll`"" }
 $common += 'WindowsBase','PresentationCore','PresentationFramework','UIAutomationProvider','UIAutomationTypes','UIAutomationClient' | ForEach-Object { "/r:`"$fx\WPF\$_.dll`"" }
@@ -39,8 +39,8 @@ Wait-Builds
 if (-not $Test) {
   # 설치 파일: 앱을 품은 exe 하나
   $script:jobs = @()
-  Start-Build 'TodoMemo-Setup-1.2.1' @('/target:winexe', "/win32manifest:`"$root\setup\setup.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$out\TodoMemo.exe`",TodoMemo.exe") @("$root\setup\Setup.cs", "$root\setup\setup.manifest", "$out\TodoMemo.exe")
+  Start-Build 'TodoMemo-Setup-1.2.2' @('/target:winexe', "/win32manifest:`"$root\setup\setup.manifest`"", "/win32icon:`"$root\assets\app.ico`"", "/res:`"$out\TodoMemo.exe`",TodoMemo.exe") @("$root\setup\Setup.cs", "$root\setup\setup.manifest", "$out\TodoMemo.exe")
   Wait-Builds
-  Get-FileHash "$out\TodoMemo-Setup-1.2.1.exe" | Format-List Hash, Path
+  Get-FileHash "$out\TodoMemo-Setup-1.2.2.exe" | Format-List Hash, Path
 }
 Write-Host "built: $($jobs.Name -join ', ')"

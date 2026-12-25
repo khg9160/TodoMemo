@@ -103,10 +103,14 @@ static class UiDriver
         var c = new OrCondition(new PropertyCondition(AutomationElement.ClassNameProperty, "InkText"), new PropertyCondition(AutomationElement.ClassNameProperty, "TextBlock"));
         return string.Join(" | ", Roots().SelectMany(r => r.FindAll(TreeScope.Descendants, c).Cast<AutomationElement>()).Where(e => !e.Current.IsOffscreen).Select(e => e.Current.Name).Where(s => s != "" && s[0] < 0xE000));
     }
-    [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
     static Bitmap Shot(int pad)
     {
-        if (bg) { var q = R(); var p = new Bitmap(q.R - q.L, q.B - q.T); using (var g = Graphics.FromImage(p)) { var dc = g.GetHdc(); PrintWindow(hwnd, dc, 2); g.ReleaseHdc(dc); } return p; }
+        if (bg)   // 보이지 않는 바탕화면은 화면에서 읽을 수 없으므로 앱이 그린 그림을 받는다
+        {
+            var f = System.IO.Path.GetTempFileName();
+            try { Ask("snap " + f + " > " + S().ToString(System.Globalization.CultureInfo.InvariantCulture)); using (var m = new System.IO.MemoryStream(System.IO.File.ReadAllBytes(f))) using (var p = new Bitmap(m)) return new Bitmap(p); }
+            finally { System.IO.File.Delete(f); System.IO.File.Delete(f + ".tsv"); }
+        }
         var r = R(); var b = new Bitmap(r.R - r.L + pad * 2, r.B - r.T + pad * 2);
         using (var g = Graphics.FromImage(b)) g.CopyFromScreen(r.L - pad, r.T - pad, 0, 0, b.Size);
         return b;
@@ -148,6 +152,9 @@ static class UiDriver
             case "tray": Ask("tray " + arg); return true;
             case "broken": { var t = Ask("broken"); Check("broken " + arg, t == "none", t); return true; }
             case "dpi": case "snap": case "nocaret": case "snapmenu": case "dragshow": case "dragdrop": Ask(cmd + " " + arg); return true;
+            case "resting": { var t = Ask("clocks"); Check("resting", t.StartsWith("0 active"), t); return true; }
+            case "mem": Console.WriteLine("MEM " + arg + " = " + Ask("mem")); return true;
+            case "clocks": Console.WriteLine("CLOCKS " + arg + " = " + Ask("clocks")); return true;
             case "where": Console.WriteLine("WHERE " + arg + " = " + Ask("where " + arg)); return true;
             case "hoverrow": Ask("hover " + arg); return true;
             case "trayis": { var t = Ask("tray ?"); Check("tray " + arg, t == arg, t); return true; }
@@ -178,6 +185,39 @@ static class UiDriver
         mine = LastInput();
     }
 
+    // ---- 배경 시험은 보이지 않는 별도 바탕화면에서 한다. 쓰고 있는 화면의 포커스를 가져가지 않는다 ----
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct STARTUP { public int Size; public string R, Desktop, Title; public int X, Y, W, H, CW, CH, Fill, Flags; public short Show, R2; public IntPtr R3, In, Out, Err; }
+    [StructLayout(LayoutKind.Sequential)] struct STARTED { public IntPtr Process, Thread; public int Pid, Tid; }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr CreateDesktop(string name, IntPtr device, IntPtr mode, int flags, uint access, IntPtr security);
+    [DllImport("user32.dll")] static extern bool SetThreadDesktop(IntPtr desktop);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool CreateProcess(string exe, string args, IntPtr a, IntPtr b, bool inherit, uint flags, IntPtr env, string dir, ref STARTUP s, out STARTED p);
+    [DllImport("kernel32.dll")] static extern bool GetExitCodeProcess(IntPtr process, out int code);
+    const string DesktopName = "TodoMemo-tests";
+    static IntPtr hidden;
+    /// 창이 하나도 없는 새 스레드에서만 바탕화면을 바꿀 수 있다.
+    static int OnHiddenDesktop(Func<int> body)
+    {
+        int code = 98;
+        var t = new Thread(() =>
+        {
+            var d = CreateDesktop(DesktopName, IntPtr.Zero, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero);
+            if (d == IntPtr.Zero || !SetThreadDesktop(d)) { Console.WriteLine("FAIL 별도 바탕화면을 만들지 못함"); return; }
+            code = body();
+        });
+        t.Start(); t.Join();
+        return code;
+    }
+    static int StartHidden()
+    {
+        var s = new STARTUP { Desktop = DesktopName }; s.Size = Marshal.SizeOf(s);
+        STARTED p;
+        if (!CreateProcess(exe, "\"" + exe + "\"", IntPtr.Zero, IntPtr.Zero, false, 0, IntPtr.Zero, null, ref s, out p)) throw new System.ComponentModel.Win32Exception();
+        hidden = p.Process;
+        return p.Pid;
+    }
+    [DllImport("kernel32.dll")] static extern int WaitForSingleObject(IntPtr h, int ms);
+    static int ExitCode() { int code; if (app != null) return app.ExitCode; return hidden != IntPtr.Zero && GetExitCodeProcess(hidden, out code) ? code : 0; }
+
     static Process app;   // 먼저 꺼져도 종료 코드를 확인할 수 있게 들고 있는다
     static void Run(string cmd, string arg)
     {
@@ -189,12 +229,12 @@ static class UiDriver
             case "exe": exe = arg; break;
             case "env": Environment.SetEnvironmentVariable(a[0], a.Length > 1 ? arg.Substring(a[0].Length + 1) : null); break;
             case "start":
-                app = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false }); pid = app.Id;
+                if (bg) pid = StartHidden(); else { app = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false }); pid = app.Id; }
                 for (int i = 0; i < 100 && !(FindWindow() && IsWindowVisible(hwnd)); i++) Thread.Sleep(100);
                 Thread.Sleep(500); Console.WriteLine("started " + pid); if (!bg) Run("front", ""); break;
             case "attach": pid = int.Parse(arg); FindWindow(); break;
             case "again": Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false }).WaitForExit(5000); Thread.Sleep(700); break;
-            case "quit": Process.Start(new ProcessStartInfo(exe, "--quit") { UseShellExecute = false }).WaitForExit(5000); { var p = app ?? Process.GetProcessById(pid); bool gone = p.WaitForExit(5000); Check("app exited", gone && (app == null || app.ExitCode == 0), gone && app != null ? "exit code " + app.ExitCode : ""); } break;
+            case "quit": Process.Start(new ProcessStartInfo(exe, "--quit") { UseShellExecute = false }).WaitForExit(5000); { bool gone = hidden != IntPtr.Zero ? WaitForSingleObject(hidden, 5000) == 0 : (app ?? Process.GetProcessById(pid)).WaitForExit(5000); Check("app exited", gone && ExitCode() == 0, gone ? "exit code " + ExitCode() : ""); } break;
             case "kill": Process.GetProcessById(pid).Kill(); Thread.Sleep(300); break;
             case "front": SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x13); SetWindowPos(hwnd, new IntPtr(-2), 0, 0, 0, 0, 0x13); r = R(); Click(r.L + 60, r.T + 14, 1, false); break;
             case "click": { var p = Mid(arg); Click(p.X, p.Y, 1, false); break; }
@@ -307,6 +347,11 @@ static class UiDriver
     static int Main()
     {
         Console.OutputEncoding = new UTF8Encoding(false);
+        return bg ? OnHiddenDesktop(Play) : Play();
+    }
+
+    static int Play()
+    {
         var input = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
         var one = new Mutex(false, "TodoMemo-real-mouse-test");
         if (!bg) try { one.WaitOne(); } catch (AbandonedMutexException) { }

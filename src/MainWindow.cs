@@ -72,7 +72,7 @@ namespace TodoMemo
             catch (Exception ex)
             {
                 Toast("저장하지 못했어요. 잠시 뒤 다시 시도할게요. (" + ex.Message + ")");
-                if (retry != null) return;
+                if (retry != null) { retry.Interval = TimeSpan.FromSeconds(Math.Min(60, retry.Interval.TotalSeconds * 2)); return; }   // 계속 안 되면 점점 뜸하게
                 retry = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
                 retry.Tick += (s, e) => SaveData(repo.D);
                 retry.Start();
@@ -136,7 +136,7 @@ namespace TodoMemo
             root.Children.Add(overlay);
 
             var clock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
-            clock.Tick += (s, e) => CheckMidnight();
+            clock.Tick += (s, e) => { CheckMidnight(); RestCaret(); };
             clock.Start();
             Activated += (s, e) => CheckMidnight();
             Loaded += (s, e) => { if (ShowActivated) input.Focus(); if (storage.Notice != null) Toast(storage.Notice); };
@@ -324,6 +324,9 @@ namespace TodoMemo
             scroll.ScrollToTop();
             Refresh();
         }
+
+        /// 다른 프로그램이 위젯을 뒤에서 켜면 창은 자기가 앞에 있는 줄 알고 입력칸의 커서를 계속 깜빡이며 CPU 를 쓴다.
+        void RestCaret() { if (Keyboard.FocusedElement is TextBox && Native.GetForegroundWindow() != hwnd) Keyboard.ClearFocus(); }
 
         void CheckMidnight()
         {

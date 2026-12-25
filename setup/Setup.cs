@@ -17,12 +17,12 @@ using Microsoft.Win32;
 [assembly: TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 [assembly: AssemblyTitle("할 일 메모 설치")]
 [assembly: AssemblyProduct("할 일 메모")]
-[assembly: AssemblyVersion("1.2.1.0")]
-[assembly: AssemblyFileVersion("1.2.1.0")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
 
 static class Setup
 {
-    const string AppName = "할 일 메모", Version = "1.2.1", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\TodoMemo";
+    const string AppName = "할 일 메모", Version = "1.2.2", UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\TodoMemo";
     static string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "TodoMemo");
     static string Exe { get { return Path.Combine(dir, "TodoMemo.exe"); } }
     static string Remover { get { return Path.Combine(dir, "Uninstall.exe"); } }
@@ -111,7 +111,7 @@ static class Setup
         if (wipe) WipeData();
         if (!silent) MessageBox.Show("제거했어요." + (wipe ? "" : "\n할 일 데이터는 남겨 두었어요. 다시 설치하면 그대로 이어집니다."), AppName);
         // 실행 중인 자기 자신은 지울 수 없으므로 끝난 뒤 지운다. 폴더는 비어 있을 때만 지워진다.
-        Process.Start(new ProcessStartInfo("cmd.exe", "/c ping -n 3 127.0.0.1 >nul & del \"" + Remover + "\" & rmdir \"" + dir + "\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() });
+        Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), "/c ping -n 3 127.0.0.1 >nul & del \"" + Remover + "\" & rmdir \"" + dir + "\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() });
         return 0;
     }
 

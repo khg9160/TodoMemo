@@ -11,10 +11,11 @@ using Microsoft.Win32;
 using WF = System.Windows.Forms;
 
 [assembly: TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
+[assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]   // 앱 폴더에 놓인 가짜 DLL 을 읽지 않게
 [assembly: AssemblyTitle("할 일 메모")]
 [assembly: AssemblyProduct("할 일 메모")]
-[assembly: AssemblyVersion("1.2.1.0")]
-[assembly: AssemblyFileVersion("1.2.1.0")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
 
 namespace TodoMemo
 {
@@ -67,7 +68,13 @@ namespace TodoMemo
             base.OnStartup(e);
             DispatcherUnhandledException += (s, a) =>
             {
-                try { File.AppendAllText(Path.Combine(storage.Dir, "error.log"), DateTime.Now + "\r\n" + a.Exception + "\r\n\r\n"); } catch (Exception) { }
+                try
+                {
+                    var log = new FileInfo(Path.Combine(storage.Dir, "error.log"));
+                    if (log.Exists && log.Length > 256 * 1024) log.Delete();   // 오류가 되풀이돼도 끝없이 커지지 않게
+                    File.AppendAllText(log.FullName, DateTime.Now + "\r\n" + a.Exception + "\r\n\r\n");
+                }
+                catch (Exception) { }
                 if (win != null) { a.Handled = true; win.Toast("문제가 생겼어요: " + a.Exception.Message); }
             };
             AppData data;

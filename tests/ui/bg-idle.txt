@@ -1,0 +1,15 @@
+env TODOMEMO_NOW 2026-12-23T12:00:00
+start
+place 700 200 320 510
+say 가만히 있을 때는 아무것도 돌지 않아야 한다
+resting
+menu 장보기 목록 적기 > 수정
+key Escape
+click #Title
+key Escape
+dragshow 3 > 1 > 6
+wait 200
+dragdrop
+wait 16500
+resting
+quit
